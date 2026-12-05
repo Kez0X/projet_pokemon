@@ -1,0 +1,21 @@
+voisins,variable,I,p
+3 voisins,nostalgie_gen1,0.3677241340055028,0.001
+3 voisins,nostalgie_sans_langue,0.7647918235533495,0.001
+3 voisins,mds1,0.7793468458620207,0.001
+3 voisins,mds1_sans_langue,0.842451889887587,0.001
+4 voisins,nostalgie_gen1,0.3870991676284607,0.001
+4 voisins,nostalgie_sans_langue,0.7806615350386136,0.001
+4 voisins,mds1,0.7486493522552584,0.001
+4 voisins,mds1_sans_langue,0.8155496629271507,0.001
+5 voisins,nostalgie_gen1,0.32709501661443724,0.001
+5 voisins,nostalgie_sans_langue,0.7139971104266857,0.001
+5 voisins,mds1,0.7143454150275831,0.001
+5 voisins,mds1_sans_langue,0.7859142106667609,0.001
+6 voisins,nostalgie_gen1,0.31429068769268875,0.001
+6 voisins,nostalgie_sans_langue,0.6645590117713247,0.001
+6 voisins,mds1,0.6897689073808758,0.001
+6 voisins,mds1_sans_langue,0.775696824875245,0.001
+"4 voisins, sans l'Asie de l'Est",nostalgie_gen1,0.20789693949825017,0.004
+"4 voisins, sans l'Asie de l'Est",nostalgie_sans_langue,0.5609405744093798,0.001
+"4 voisins, sans l'Asie de l'Est",mds1,0.7771985937171291,0.001
+"4 voisins, sans l'Asie de l'Est",mds1_sans_langue,0.8183498730408416,0.001

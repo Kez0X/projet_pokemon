@@ -10,12 +10,13 @@ from donnees import PROCESSED, nom_vers_dex, pays, popularite
 
 dash.register_page(__name__, path="/carte", name="Le monde", order=7)
 
-# Nom des groupes de la CAH, repérés par un pays qui en fait partie (les numéros changent si on relance)
+# Nom des groupes de la CAH sans le biais de langue (notebook 08, partie 8), repérés par un pays qui en fait partie
+# (les numéros changent si on relance)
 GROUPES = [
-    ("Mexico", "Amérique latine, Espagne, Italie", t.ROUGE),
-    ("France", "Allemagne, France, Suisse, Autriche", t.OR),
-    ("India", "Asie du Sud", t.SAPIN),
-    (None, "Le reste du monde", t.GLACE),
+    ("Mexico", "Amérique latine, Espagne, Portugal", t.ROUGE),
+    ("Japan", "Asie de l'Est et du Sud-Est", t.OR),
+    ("United States", "Europe de l'Ouest et du Nord, pays anglophones", t.GLACE),
+    (None, "Europe de l'Est, Moyen-Orient, Asie du Sud", t.SAPIN),
 ]
 
 
@@ -24,8 +25,9 @@ def _pays():
     noms = {}
     for repere, nom, _ in GROUPES:
         if repere is not None:
-            noms[int(p.loc[p["pays"] == repere, "groupe_cah"].iloc[0])] = nom
-    p["groupe_nom"] = p["groupe_cah"].map(lambda g: noms.get(g, GROUPES[-1][1]))
+            noms[int(p.loc[p["pays"] == repere, "groupe_cah_sans_langue"].iloc[0])] = nom
+    assert len(noms) == 3, "deux pays repères dans le même groupe : relire les groupes du notebook 08"
+    p["groupe_nom"] = p["groupe_cah_sans_langue"].map(lambda g: noms.get(g, GROUPES[-1][1]))
     return p
 
 
@@ -133,19 +135,26 @@ def bloc_groupes():
         ))
     _geo(fig)
     sil = pd.read_csv(PROCESSED / "methode_08_silhouette.csv")
+    sil_sl = pd.read_csv(PROCESSED / "methode_08_silhouette_sans_langue.csv")
     stress = pd.read_csv(PROCESSED / "methode_08_mds.csv")["stress"].iloc[0]
 
     f1 = go.Figure([
-        go.Scatter(x=sil["k"], y=sil["silhouette_kmeans"], mode="lines+markers", name="k-means", line=dict(color=t.GLACE)),
-        go.Scatter(x=sil["k"], y=sil["silhouette_cah_ward"], mode="lines+markers", name="CAH Ward", line=dict(color=t.ROUGE)),
+        go.Scatter(x=sil["k"], y=sil["silhouette_cah_ward"], mode="lines+markers", name="tous les Pokémon",
+                   line=dict(color=t.GRIS)),
+        go.Scatter(x=sil_sl["k"], y=sil_sl["silhouette_cah_ward"], mode="lines+markers", name="sans le biais de langue",
+                   line=dict(color=t.ROUGE)),
     ])
     f1.add_vline(x=4, line_dash="dot", line_color=t.GRIS_FONCE, annotation_text="k = 4")
     f1.update_layout(showlegend=True)
     f1.update_xaxes(title="k", dtick=1)
-    f1.update_yaxes(title="silhouette", range=[0, .2])
-    f2 = go.Figure(go.Scatter(x=sil["k"], y=sil["inertie_kmeans"], mode="lines+markers", line=dict(color=t.GLACE)))
-    f2.update_xaxes(title="k", dtick=1)
-    f2.update_yaxes(title="inertie (k-means)")
+    f1.update_yaxes(title="silhouette (CAH Ward)", range=[0, .2])
+    # le biais de langue : avantage des Pokémon qui ont le même nom en anglais, français et allemand
+    e = p.set_index("pays")["effet_langue"].sort_values()
+    e = pd.concat([e.head(5), e.tail(8)])
+    f2 = go.Figure(go.Bar(y=e.index, x=e.values, orientation="h", marker_cornerradius=3,
+                          marker_color=[t.ROUGE if v > .05 else t.GRIS for v in e.values],
+                          hovertemplate="%{y} : %{x:+.2f}<extra></extra>"))
+    f2.update_xaxes(title="avantage des noms identiques à l'anglais (percentile)")
 
     f3 = go.Figure()
     for _, nom, couleur in GROUPES:
@@ -163,9 +172,10 @@ def bloc_groupes():
         "Chaque pays a-t-il son Pokémon préféré ?",
         ["Oui, et les goûts suivent la géographie. En regardant le Pokémon cherché ", html.Strong("plus là qu'ailleurs"),
          f", on trouve {p['favori_surrep'].nunique()} favoris différents dans les {len(p)} pays, et les pays se "
-         "regroupent en ", html.Strong("4 familles : l'Amérique latine (avec l'Espagne et l'Italie), Allemagne-France-"
-                                       "Suisse-Autriche, l'Asie du Sud, et le reste du monde"),
-         ". Mais ces familles sont peu marquées : au fond, le monde aime à peu près les mêmes Pokémon."],
+         "regroupent en ", html.Strong("4 familles : l'Amérique latine, l'Asie de l'Est, l'Europe de l'Ouest avec les pays "
+                                       "anglophones, et l'Europe de l'Est avec le Moyen-Orient et l'Asie du Sud"),
+         ". Mais ces familles sont peu marquées : au fond, le monde aime à peu près les mêmes Pokémon. Et attention à la "
+         "langue : on cherche les noms anglais, ce qui crée de faux goûts là où on appelle les Pokémon autrement."],
         html.Div(className="deux-colonnes", children=[
             t.graphe(fig, 440),
             html.Div([
@@ -191,27 +201,33 @@ def bloc_groupes():
              "elle vise le même but que le k-means (des groupes compacts), mais on voit sur le dendrogramme comment les "
              "groupes se forment.", "clustering"),
             ("On a choisi k avec la silhouette et le coude",
-             [html.P("La silhouette est faible partout (entre 0,10 et 0,18) et l'inertie n'a pas de coude net. Comme on l'a vu en "
-                     "cours, quand les métriques ne tranchent pas, c'est qu'il n'y a pas de groupes très nets, et on choisit "
-                     "selon l'usage. Ici k = 4 est le meilleur score pour la CAH, qu'on garde (pour le k-means, k = 3 est juste devant, "
-                     "0,165 contre 0,160)."),
-              html.Div(className="deux-colonnes", style={"gridTemplateColumns": "1fr 1fr"}, children=[
-                  t.mini(f1, 220, "Silhouette selon k."), t.mini(f2, 220, "Inertie du k-means selon k (coude)."),
-              ])],
+             "La silhouette est faible partout (entre 0,10 et 0,18) et l'inertie n'a pas de coude net. Comme on l'a vu en "
+             "cours, quand les métriques ne tranchent pas, c'est qu'il n'y a pas de groupes très nets, et on choisit "
+             "selon l'usage. Ici k = 4 est le meilleur score pour la CAH, qu'on garde. Le k-means et la CAH sont d'accord "
+             "sur l'Amérique latine ; on garde la CAH, dont le dendrogramme montre comment les groupes se forment.",
              "clustering"),
-            ("On a comparé les deux méthodes et gardé la CAH",
-             "Le k-means et la CAH sont d'accord sur l'Amérique latine et sur Allemagne-France-Suisse-Autriche, mais coupent le reste "
-             "autrement. On garde la CAH, plus facile à lire. Les groupes sont géographiques alors que le clustering ne "
-             "connaît pas la position des pays : c'est rassurant.", "clustering"),
+            ("On a trouvé un piège : la langue",
+             [html.P("Un des groupes réunissait l'Allemagne, la France, la Suisse et l'Autriche, avec des « favoris » comme "
+                     "Hippopotas, Octillery ou Snubbull. Leur point commun : ils s'appellent pareil en anglais, en français et en "
+                     "allemand. Comme on cherche les noms anglais, un Français qui tape « Bulbizarre » n'est pas compté, et seuls "
+                     "ces Pokémon-là ressortent. On a donc refait les groupes avec les 133 Pokémon dont le nom est le même dans "
+                     "5 langues (anglais, français, allemand, espagnol, italien), reclassés entre eux dans chaque pays."),
+              html.Div(className="deux-colonnes", style={"gridTemplateColumns": "1fr 1fr"}, children=[
+                  t.mini(f2, 300, "L'avantage des noms identiques à l'anglais : il n'existe que là où on parle français ou allemand."),
+                  t.mini(f1, 300, "Silhouette selon k, avant et après le retrait du biais."),
+              ])],
+             ["exploration", "clustering"]),
             ("On a dessiné la carte des goûts avec une MDS",
              [html.P(f"Distance entre deux pays = 1 − Spearman entre leurs profils. La MDS place les pays en 2D en essayant "
                      f"de respecter ces distances. Le stress vaut {t.fr(stress)} : la carte déforme pas mal, donc on lit "
-                     "surtout le 1er axe, qui va du Japon et de l'Europe d'un côté à l'Amérique latine de l'autre."),
+                     "surtout le 1er axe, qui va de l'Europe du Nord et de l'Asie de l'Est (plus de légendaires) à l'Amérique latine "
+                     "(plus de petits Pokémon anciens). Il tient sans le biais de langue."),
               t.mini(f3, 340, "Les 67 pays sur la carte MDS, colorés par groupe.")],
              "transfo"),
-        ], attention="on n'est d'accord avec TheToyZone que pour environ 11 % des pays : ils ont des volumes de recherche "
-                     "absolus (outil Ahrefs) et nous seulement du relatif, et certains de leurs favoris (Abra, Natu…) sont "
-                     "des noms qu'on a retirés."),
+        ], attention="on n'est d'accord avec TheToyZone que pour 16 % des pays (7 fois plus que le hasard, mais peu) : ils "
+                     "ont des volumes de recherche absolus (outil Ahrefs) et nous seulement du relatif, et certains de leurs "
+                     "favoris (Abra, Natu…) sont des noms qu'on a retirés. Et au Japon, en Corée, à Taïwan, en Thaïlande, on "
+                     "écrit les noms dans un autre alphabet : même les noms internationaux n'y sont pas neutres."),
     )
 
 
@@ -232,16 +248,18 @@ def fiche(nom_pays):
                 html.Div("le plus cherché", className="galerie-legende")]),
         ]),
         html.P(f"Ses 4 voisins pour Moran : {vois.replace(';', ',')}.", className="note"),
+        *([html.P(f"Attention, biais de langue : les Pokémon au même nom qu'en anglais y sont avantagés "
+                  f"(+{t.fr(r['effet_langue'])} de percentile).", className="note")] if r["effet_langue"] > .05 else []),
     ]
 
 
 # ---------- 3. Les voisins ----------
 def bloc_voisins():
     p = _pays()
-    zones = {"HH": ("Noyau Amérique latine et Asie du Sud", t.ROUGE), "LL": ("Noyau Europe et Asie de l'Est", t.GLACE),
+    zones = {"HH": ("Noyau Amérique latine", t.ROUGE), "LL": ("Noyau Europe du Nord et de l'Ouest, Asie de l'Est", t.GLACE),
              "HL": ("Exception dans son voisinage", t.OR), "LH": ("Exception dans son voisinage", t.OR),
              "non significatif": ("Pas de tendance locale", t.GRIS)}
-    p["zone"] = p["lisa_mds1"].map(lambda z: zones[z][0])
+    p["zone"] = p["lisa_mds1_sans_langue"].map(lambda z: zones[z][0])
     fig = go.Figure()
     for nom, couleur in dict(zones.values()).items():
         s = p[p["zone"] == nom]
@@ -270,20 +288,20 @@ def bloc_voisins():
         f.update_yaxes(title="moyenne de ses 4 voisins")
         return f
 
-    i_mds, p_mds = glob.loc["mds1", "I"], glob.loc["mds1", "p_valeur"]
-    i_g1, p_g1 = glob.loc["part_gen1", "I"], glob.loc["part_gen1", "p_valeur"]
+    i_mds, p_mds = glob.loc["mds1_sans_langue", "I"], glob.loc["mds1_sans_langue", "p_valeur"]
+    i_g1, p_g1 = glob.loc["nostalgie_sans_langue", "I"], glob.loc["nostalgie_sans_langue", "p_valeur"]
     return t.question(
         "Les pays voisins aiment-ils les mêmes Pokémon ?",
         ["Oui, nettement : ", html.Strong(f"l'indice de Moran vaut {t.fr(i_mds)}"),
-         ". Deux blocs se détachent : l'Amérique latine (avec l'Asie du Sud) d'un côté, l'Europe et l'Asie de l'Est de "
-         "l'autre. Par contre, il n'y a ", html.Strong("pas de « nostalgie régionale »"),
-         " : la part des recherches qui vont à la 1re génération ne se ressemble pas entre voisins."],
+         ". Deux blocs se détachent : l'Amérique latine d'un côté, l'Europe du Nord et de l'Ouest et l'Asie de l'Est de "
+         "l'autre. Et il y a bien une ", html.Strong("nostalgie régionale"), f" (Moran {t.fr(i_g1)}) : la 1re génération est "
+         "plus cherchée en Amérique du Sud et dans les Balkans, beaucoup moins en Asie de l'Est."],
         t.graphe(fig, 420),
         methode=t.etapes([
             ("On a résumé chaque pays en un nombre",
              "Moran a besoin d'une seule valeur par pays. On en a pris deux : la coordonnée du pays sur le 1er axe de la "
-             "MDS (elle résume tout son profil de goûts) et la part de ses recherches qui vont à la génération 1 (pour "
-             "tester la nostalgie).", "transfo"),
+             "MDS (elle résume tout son profil de goûts) et le percentile moyen des Pokémon de génération 1 (pour tester la "
+             "nostalgie). Les deux sont calculées sans le biais de langue, sur les noms identiques dans 5 langues.", "transfo"),
             ("On a défini les voisins",
              "Beaucoup de nos pays n'ont pas de frontière avec un autre pays gardé (Japon, Australie, Royaume-Uni…). Du "
              "coup on a pris les 4 pays les plus proches (distance entre les centres, contours Natural Earth). Par exemple "
@@ -293,21 +311,24 @@ def bloc_voisins():
              [html.P(f"Chaque point est un pays : sa valeur en x, la moyenne de ses 4 voisins en y (le « lag spatial »). "
                      f"L'indice de Moran, c'est la pente de la droite en pointillé : {t.fr(i_mds)} (p = {t.fr(p_mds, 3)}). "
                      "Les points en haut à droite (HH) et en bas à gauche (LL) sont des pays qui ressemblent à leurs voisins."),
-              t.mini(diagramme("mds1"), 300, "Axe MDS 1 : les voisins se ressemblent beaucoup.")],
+              t.mini(diagramme("mds1_sans_langue"), 300, "Axe MDS 1 : les voisins se ressemblent beaucoup.")],
              "transfo"),
             ("On a localisé avec LISA",
              "Le Moran global dit s'il y a un regroupement, LISA dit où. Chaque pays est classé HH, LL ou exception (HL, LH), "
              "et on ne colore sur la carte que les pays significatifs (test par permutations).", "transfo"),
             ("Et pour la nostalgie ?",
-             [html.P(f"Pour la part de la génération 1, la pente est presque plate : I = {t.fr(i_g1)} (p = {t.fr(p_g1)}), "
-                     "pas significatif. Dans notre première version on trouvait 0,39, mais c'était un effet des mots : "
-                     "Onix (la voiture) gonflait la génération 1 dans toute l'Amérique du Sud. Une fois les mots retirés, "
-                     "ça disparaît."),
-              t.mini(diagramme("part_gen1"), 260, "Part de la génération 1 : pas de lien entre voisins.")],
+             [html.P(f"La pente est forte : I = {t.fr(i_g1)} (p = {t.fr(p_g1, 3)}). On a mis du temps à la voir. D'abord, "
+                     "Onix (la voiture) gonflait la génération 1 en Amérique du Sud, pour une mauvaise raison. Puis, une fois "
+                     "les mots retirés, on mesurait la « part des recherches qui vont à la génération 1 », qui suivait en "
+                     "fait Pikachu (52 % des recherches au Vietnam !) et cachait tout. Avec le percentile moyen, sans "
+                     "Pikachu et sans le biais de langue, la nostalgie régionale apparaît, et elle tient avec 3 à 6 voisins "
+                     "et même sans l'Asie de l'Est."),
+              t.mini(diagramme("nostalgie_sans_langue"), 260, "Nostalgie de la génération 1 : les voisins se ressemblent.")],
              "transfo"),
         ], attention="avec les 4 plus proches voisins, un pays isolé peut avoir des voisins lointains (Mexique → "
-                     "États-Unis, Inde → Émirats). Et la MDS déforme les distances, donc on lit le résultat comme deux "
-                     "grands blocs, pas pays par pays."),
+                     "États-Unis, Inde → Émirats). La MDS déforme les distances, donc on lit le résultat comme deux "
+                     "grands blocs, pas pays par pays. Et la nostalgie sans biais de langue ne repose que sur 13 Pokémon de "
+                     "génération 1."),
     )
 
 
