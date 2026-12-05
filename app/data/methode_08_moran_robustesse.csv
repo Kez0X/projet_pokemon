@@ -19,3 +19,5 @@ voisins,variable,I,p
 "4 voisins, sans l'Asie de l'Est",nostalgie_sans_langue,0.5609405744093798,0.001
 "4 voisins, sans l'Asie de l'Est",mds1,0.7771985937171291,0.001
 "4 voisins, sans l'Asie de l'Est",mds1_sans_langue,0.8183498730408416,0.001
+"4 voisins, sans les pics suspects",nostalgie_sans_langue,0.7786499046133818,0.001
+"4 voisins, sans les pics suspects",mds1_sans_langue,0.8252998747214899,0.001

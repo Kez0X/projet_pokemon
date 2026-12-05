@@ -174,8 +174,10 @@ def bloc_groupes():
          f", on trouve {p['favori_surrep'].nunique()} favoris différents dans les {len(p)} pays, et les pays se "
          "regroupent en ", html.Strong("4 familles : l'Amérique latine, l'Asie de l'Est, l'Europe de l'Ouest avec les pays "
                                        "anglophones, et l'Europe de l'Est avec le Moyen-Orient et l'Asie du Sud"),
-         ". Mais ces familles sont peu marquées : au fond, le monde aime à peu près les mêmes Pokémon. Et attention à la "
-         "langue : on cherche les noms anglais, ce qui crée de faux goûts là où on appelle les Pokémon autrement."],
+         ". Mais ces familles sont peu marquées (seules l'Amérique hispanophone et l'Asie de l'Est sont vraiment solides) : "
+         "au fond, le monde aime à peu près les mêmes Pokémon. Et attention aux pièges de Google : on cherche les noms anglais, "
+         "ce qui crée de faux goûts là où on appelle les Pokémon autrement, et certains noms sont aussi des mots locaux "
+         "(Brionne, le nom anglais d'Otarlette, est une ville de Normandie)."],
         html.Div(className="deux-colonnes", children=[
             t.graphe(fig, 440),
             html.Div([
@@ -191,6 +193,12 @@ def bloc_groupes():
              "Comme TheToyZone : la part d'un Pokémon dans les recherches du pays, divisée par sa part moyenne dans le "
              "monde. Au début, les favoris étaient des Pokémon « fantômes », cherchés dans un seul pays, qui font exploser "
              "ce rapport. Du coup un favori doit être cherché dans au moins la moitié des pays.", "exploration"),
+            ("On a chassé les homonymes locaux",
+             "Les plus gros favoris étaient bizarres : Otarlette en France (×43), Celebi en Turquie, Pandespiègle en Inde. "
+             "En anglais, ils s'appellent Brionne (une commune de l'Eure), Celebi (Çelebi, un nom turc courant) et Pancham "
+             "(un mot hindi, et le surnom d'un compositeur de Bollywood) : Google compte les recherches sur le mot. Comme "
+             "un goût partagé ne donne jamais de tels rapports, on ignore les cases au-dessus de ×10 (22 cases, 16 Pokémon). "
+             "Les favoris par pays restent le résultat le plus fragile : le seuil n'attrape pas tout.", "exploration"),
             ("On a retiré le goût commun avant de regrouper",
              "Les pays se ressemblent énormément (Spearman médian de 0,91 entre deux pays). Si on regroupait directement, "
              "on ne verrait que ce fond commun. On retire donc à chaque Pokémon son percentile moyen sur les pays : il "
@@ -247,6 +255,10 @@ def fiche(nom_pays):
                 t.image(d[r["plus_cherche"]], 90), html.Div(r["plus_cherche"], className="galerie-nom"),
                 html.Div("le plus cherché", className="galerie-legende")]),
         ]),
+        *([html.P(f"Le Pokémon le plus surreprésenté était en fait {r['favori_brut']} (×{t.fr(r['surrep_brut'], 0)}), mais "
+                  + (f"c'est sans doute un homonyme ({r['piste_homonyme']})." if isinstance(r["piste_homonyme"], str) and r["piste_homonyme"]
+                     else "ce pic est trop fort pour un goût : sans doute un mot local.") + " On ne l'a pas gardé.",
+                  className="note")] if r["favori_brut"] != r["favori_surrep"] else []),
         html.P(f"Ses 4 voisins pour Moran : {vois.replace(';', ',')}.", className="note"),
         *([html.P(f"Attention, biais de langue : les Pokémon au même nom qu'en anglais y sont avantagés "
                   f"(+{t.fr(r['effet_langue'])} de percentile).", className="note")] if r["effet_langue"] > .05 else []),
