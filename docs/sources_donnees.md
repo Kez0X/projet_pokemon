@@ -15,9 +15,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/download_sorties.py
 .venv/bin/python scripts/download_naturalearth.py
 .venv/bin/python scripts/download_poty_2020.py           # résultats publiés du site officiel (versionnés)
+.venv/bin/python scripts/download_wikipedia_vues.py      # ~1 h (l'API impose des pauses), reprend où il s'est arrêté
 ```
 
-Les données ont été récupérées les **16 et 17/11/2026**. Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger (Johto Times, Pokémon of the Year 2020, starters) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
+Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 pour les vues Wikipedia). Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger (Johto Times, Pokémon of the Year 2020, starters) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
 
 ---
 
@@ -169,9 +170,19 @@ Les données ont été récupérées les **16 et 17/11/2026**. Toutes les donné
 - **Utilisation** : poids spatiaux (k plus proches voisins entre les centres des pays) pour l'indice de Moran et le LISA du notebook 08.
 - **Sortie** : `data/raw/naturalearth/ne_50m_admin_0_countries.geojson`
 
-## Source écartée
+## 10. Vues des pages Wikipedia anglaises (série dans le temps)
 
-- **Vues des pages Wikipedia anglaises** (API Pageviews de Wikimedia, https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html). L'idée : la plupart des Pokémon ont une redirection à leur nom sur Wikipedia EN, et les vues d'une redirection sont comptées à part, ce qui donne une série mensuelle par Pokémon depuis 2015. On a trouvé un titre valide pour 1 024 Pokémon sur 1 025. Mais l'API a refusé nos requêtes en continu (erreurs 429, « trop de requêtes ») et la collecte n'a pas abouti après plus de 4 h. **On a écarté cette source le 17/11/2026.**
+- **Sources** : API MediaWiki (https://en.wikipedia.org/w/api.php) pour trouver le titre de chaque Pokémon, puis API Pageviews de Wikimedia (https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html) pour les vues.
+- **Comment** (`scripts/download_wikipedia_vues.py`) :
+  1. **le titre** : la plupart des Pokémon n'ont pas d'article à eux, leur nom anglais est une redirection vers une liste (« Bulbasaur » → *List of generation I Pokémon*). Les vues d'une redirection sont comptées à part : ce sont les gens qui arrivent par ce nom-là. Certains noms sont aussi des mots (« Persian », « Onix ») : on compare donc « Nom » et « Nom (Pokémon) » et on garde « Nom » seulement s'ils mènent à la même page. Quand « Nom (Pokémon) » n'existe pas, on garde « Nom » s'il mène à une page sur les Pokémon (une liste, ou une page dont la courte description Wikipedia parle de Pokémon). Résultat : un titre pour les **1 025 Pokémon**, dont **58 articles propres** (Pikachu, Mewtwo, Dracaufeu…) ;
+  2. **les vues** : une requête par Pokémon, vues journalières de juillet 2015 (début de l'API) à novembre 2026, agent « user » (les robots déclarés sont exclus). Un jour sans vue n'est pas renvoyé par l'API : c'est un 0.
+- **Historique** : une première tentative, le 17/11/2026, avait échoué (erreurs 429, « trop de requêtes », pendant plus de 4 h) et la source avait été écartée. Le 05/12, avec un User-Agent qui identifie le script, une requête par seconde et en respectant le délai d'attente demandé par le serveur en cas de refus, la collecte a abouti (environ 1 h).
+- **Limites** :
+  - **les niveaux ne se comparent pas d'un Pokémon à l'autre** : un article propre capte presque tout le trafic, une redirection seulement les gens qui tapent le nom exact (médiane : 28 vues par jour pour un article, 0,8 pour une redirection). On ne compare donc que les variations dans le temps d'un même Pokémon, ou des totaux ;
+  - beaucoup de redirections n'existent que depuis l'annonce de leur génération (2019 pour la 8e, 2022 pour la 9e) ;
+  - c'est Wikipedia **anglais** : surtout des lecteurs anglophones, et on mesure l'attention (ce qu'on lit), pas l'affection.
+- **Contenu** : 1 025 Pokémon, 3 056 114 lignes (dex, date, vues).
+- **Sorties** : `data/raw/wikipedia/titres.csv`, `data/raw/wikipedia/vues_journalieres.csv.gz` (et un fichier par Pokémon dans `data/raw/wikipedia/vues/`)
 
 ## Travaux scientifiques et état de l'art
 
