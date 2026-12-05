@@ -170,14 +170,12 @@ def bloc_groupes():
     options = [{"label": r.pays, "value": r.pays} for r in p.sort_values("pays").itertuples()]
     return t.question(
         "Chaque pays a-t-il son Pokémon préféré ?",
-        ["Oui, et les goûts suivent la géographie. En regardant le Pokémon cherché ", html.Strong("plus là qu'ailleurs"),
-         f", on trouve {p['favori_surrep'].nunique()} favoris différents dans les {len(p)} pays, et les pays se "
-         "regroupent en ", html.Strong("4 familles : l'Amérique latine, l'Asie de l'Est, l'Europe de l'Ouest avec les pays "
-                                       "anglophones, et l'Europe de l'Est avec le Moyen-Orient et l'Asie du Sud"),
-         ". Mais ces familles sont peu marquées (seules l'Amérique hispanophone et l'Asie de l'Est sont vraiment solides) : "
-         "au fond, le monde aime à peu près les mêmes Pokémon. Et attention aux pièges de Google : on cherche les noms anglais, "
-         "ce qui crée de faux goûts là où on appelle les Pokémon autrement, et certains noms sont aussi des mots locaux "
-         "(Brionne, le nom anglais d'Otarlette, est une ville de Normandie)."],
+        ["On ne peut pas vraiment le dire avec Google. En regardant le Pokémon cherché ", html.Strong("plus là qu'ailleurs"),
+         f", on trouve bien {p['favori_surrep'].nunique()} « favoris » différents, mais ils sont fragiles : on cherche les "
+         "noms anglais, ce qui crée de faux goûts là où on appelle les Pokémon autrement, et certains noms sont aussi des "
+         "mots locaux (Brionne, le nom anglais d'Otarlette, est une ville de Normandie). Ce qui tient, c'est le regroupement "
+         "des pays : ", html.Strong("deux familles solides, l'Amérique hispanophone et l'Asie de l'Est"),
+         ", et un reste du monde aux goûts très proches."],
         html.Div(className="deux-colonnes", children=[
             t.graphe(fig, 440),
             html.Div([
@@ -250,7 +248,7 @@ def fiche(nom_pays):
         html.Div(className="galerie", style={"justifyContent": "center", "marginTop": "8px"}, children=[
             html.Div(className="galerie-item", children=[
                 t.image(d[r["favori_surrep"]], 90), html.Div(r["favori_surrep"], className="galerie-nom"),
-                html.Div(f"son favori (×{t.fr(r['surrep'], 0)})", className="galerie-legende")]),
+                html.Div(f"plus cherché là qu'ailleurs (×{t.fr(r['surrep'], 0)}, fragile)", className="galerie-legende")]),
             html.Div(className="galerie-item", children=[
                 t.image(d[r["plus_cherche"]], 90), html.Div(r["plus_cherche"], className="galerie-nom"),
                 html.Div("le plus cherché", className="galerie-legende")]),
@@ -344,6 +342,43 @@ def bloc_voisins():
     )
 
 
+# ---------- 4. Le bilan ----------
+def bloc_bilan():
+    glob = pd.read_csv(PROCESSED / "methode_08_moran_global.csv").set_index("variable")["I"]
+    tient = [
+        "Les goûts des pays se ressemblent énormément : pas de groupes de pays bien séparés.",
+        f"Un grand axe géographique : l'Amérique latine cherche plus les petits Pokémon anciens, l'Europe du Nord et "
+        f"l'Asie de l'Est plus les grands légendaires (Moran {t.fr(glob['mds1_sans_langue'])}).",
+        f"Une nostalgie régionale : la 1re génération est plus cherchée en Amérique du Sud, moins en Asie de l'Est "
+        f"(Moran {t.fr(glob['nostalgie_sans_langue'])}, sur 13 Pokémon seulement).",
+    ]
+    tient_pas = [
+        "Le favori de chaque pays : un seul Pokémon décide, et un mot local suffit à le fausser.",
+        "Le découpage précis du reste du monde en groupes : il change dès qu'on retire quatre Pokémon.",
+        "Le Japon, la Corée, Taïwan, Hong Kong, la Thaïlande : les noms s'y écrivent dans un autre alphabet.",
+        "L'affection : Google mesure ce qu'on tape, pas forcément ce qu'on aime.",
+    ]
+    return t.question(
+        "Que peut-on vraiment conclure ?",
+        ["Peu de choses, mais solides. Google Trends est notre seule source par pays, et elle cache ",
+         html.Strong("trois pièges : les noms qui sont aussi des mots, la langue et les homonymes locaux"),
+         ". On les a trouvés et testés un par un ; voici ce qui résiste à toutes les vérifications."],
+        html.Div(className="deux-colonnes", children=[
+            html.Div([html.H3("Ce qui tient ✅"), html.Ul([html.Li(x) for x in tient])]),
+            html.Div([html.H3("Ce qu'on ne peut pas dire ❌"), html.Ul([html.Li(x) for x in tient_pas])]),
+        ]),
+        methode=t.etapes([
+            ("Comment on a vérifié",
+             "Chaque résultat a été refait sans le biais de langue (133 noms identiques dans 5 langues), avec 3 à 6 voisins "
+             "pour Moran, sans les pays d'Asie de l'Est et sans les Pokémon qui ont un pic suspect. Seul ce qui ne bouge "
+             "pas est dans la colonne de gauche.", "transfo"),
+            ("Ce qu'il faudrait faire",
+             "Collecter Google Trends avec le nom local des Pokémon dans chaque pays (PokéAPI les donne en 7 langues). "
+             "C'est une collecte complète à refaire, avec les limites de requêtes de Google : on ne l'a pas fait.", "hors"),
+        ]),
+    )
+
+
 def layout():
     return html.Div([
         t.entete_page("Le tour du monde de Cadoizo",
@@ -352,4 +387,5 @@ def layout():
         bloc_plus_cherche(),
         bloc_groupes(),
         bloc_voisins(),
+        bloc_bilan(),
     ])
