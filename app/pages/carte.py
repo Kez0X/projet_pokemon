@@ -304,8 +304,8 @@ def bloc_voisins():
         "Les pays voisins aiment-ils les mêmes Pokémon ?",
         ["Oui, nettement : ", html.Strong(f"l'indice de Moran vaut {t.fr(i_mds)}"),
          ". Deux blocs se détachent : l'Amérique latine d'un côté, l'Europe du Nord et de l'Ouest et l'Asie de l'Est de "
-         "l'autre. Et il y a bien une ", html.Strong("nostalgie régionale"), f" (Moran {t.fr(i_g1)}) : la 1re génération est "
-         "plus cherchée en Amérique du Sud et dans les Balkans, beaucoup moins en Asie de l'Est."],
+         "l'autre. Et il y a bien une ", html.Strong("nostalgie régionale"), f" (Moran {t.fr(i_g1)}) : la 1re génération, la plus "
+         "cherchée partout, l'est encore plus en Amérique du Sud et dans les Balkans, et beaucoup moins en Asie de l'Est."],
         t.graphe(fig, 420),
         methode=t.etapes([
             ("On a résumé chaque pays en un nombre",
@@ -350,12 +350,15 @@ def bloc_bilan():
         f"Un grand axe géographique : l'Amérique latine cherche plus les petits Pokémon anciens, l'Europe du Nord et "
         f"l'Asie de l'Est plus les grands légendaires (Moran {t.fr(glob['mds1_sans_langue'])}).",
         f"Une nostalgie régionale : la 1re génération est plus cherchée en Amérique du Sud, moins en Asie de l'Est "
-        f"(Moran {t.fr(glob['nostalgie_sans_langue'])}, sur 13 Pokémon seulement).",
+        f"(Moran {t.fr(glob['nostalgie_sans_langue'])}, sur 13 Pokémon seulement). Attention, la 1re génération est la "
+        "plus cherchée dans tous les pays : on compare seulement l'intensité d'un pays à l'autre.",
     ]
     tient_pas = [
         "Le favori de chaque pays : un seul Pokémon décide, et un mot local suffit à le fausser.",
         "Le découpage précis du reste du monde en groupes : il change dès qu'on retire quatre Pokémon.",
         "Le Japon, la Corée, Taïwan, Hong Kong, la Thaïlande : les noms s'y écrivent dans un autre alphabet.",
+        "La nostalgie en France, en Allemagne ou au Japon : un Français nostalgique tape « Dracaufeu », pas « Charizard », "
+        "donc elle nous échappe. C'est dans les sondages (page Design ou nostalgie) qu'on la voit.",
         "L'affection : Google mesure ce qu'on tape, pas forcément ce qu'on aime.",
     ]
     return t.question(
