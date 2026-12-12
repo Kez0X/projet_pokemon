@@ -157,7 +157,7 @@ Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 
   - **films** : films de cinéma (animation et Détective Pikachu) et courts-métrages, repérés à part, avec la date de sortie au Japon et en Amérique du Nord. Les téléfilms et épisodes spéciaux sont écartés ;
   - **anime** : début et fin de chaque saison (diffusion au Japon).
 - **Contenu** : 106 jeux (dont 24 jeux principaux), 25 films d'animation au cinéma, 1 film live-action, 27 courts-métrages, 29 saisons de l'anime. 4 titres n'ont pas encore de date (sorties à venir : Pokémon Winds and Waves, Pokémon Champions, Pokémon: Wild Card ; et Pokémon Play It!, sans date dans le tableau).
-- **Remarque** : contrairement à l'API Pageviews (écartée, voir plus bas), l'API MediaWiki a répondu normalement le 17/11.
+- **Remarque** : le 17/11, l'API MediaWiki a répondu normalement, contrairement à l'API Pageviews (cette première tentative a été abandonnée ; l'API Pageviews est utilisée ensuite, avec un User-Agent et des pauses, voir plus bas).
 - **Sortie** : `data/raw/evenements/sorties.csv`
 
 ## 9. Contours des pays : Natural Earth

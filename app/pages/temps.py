@@ -85,7 +85,7 @@ def bloc_global():
             ("On a d'abord exploré, sans hypothèse",
              f"En regardant les courbes, on a trouvé des pics d'un seul jour entourés de rien ({q.pics_robots} jours, sur "
              f"{q.pokemon_robots} Pokémon) : des robots, qu'on a remplacés par la médiane du mois. Et une baisse des "
-             "redirections depuis 2020, pour tous les Pokémon à la fois : c'est la façon dont les moteurs de recherche "
+             "redirections depuis 2020, pour tous les Pokémon à la fois : sans doute la façon dont les moteurs de recherche "
              "envoient vers Wikipedia qui a changé, pas les goûts.", "exploration"),
             ("On a cherché la cause de chaque pic, en se méfiant du hasard",
              [html.P(f"On a repéré automatiquement tous les moments où un Pokémon dépasse 5 fois son niveau habituel, puis "

@@ -230,7 +230,7 @@ def bloc_groupes():
                      "(plus de petits Pokémon anciens). Il tient sans le biais de langue."),
               t.mini(f3, 340, "Les 67 pays sur la carte MDS, colorés par groupe.")],
              "transfo"),
-        ], attention="on n'est d'accord avec TheToyZone que pour 16 % des pays (7 fois plus que le hasard, mais peu) : ils "
+        ], attention="on n'est d'accord avec TheToyZone que pour 15 % des pays (7 fois plus que le hasard, mais peu) : ils "
                      "ont des volumes de recherche absolus (outil Ahrefs) et nous seulement du relatif, et certains de leurs "
                      "favoris (Abra, Natu…) sont des noms qu'on a retirés. Et au Japon, en Corée, à Taïwan, en Thaïlande, on "
                      "écrit les noms dans un autre alphabet : même les noms internationaux n'y sont pas neutres."),
