@@ -37,9 +37,9 @@ def _reperes(fig, y_texte=True):
     for r in ev[ev.categorie == "repère"].itertuples():
         fig.add_vline(x=pd.Timestamp(r.date), line_dash="dot", line_color=t.GRIS_FONCE, line_width=1)
         if y_texte:
-            fig.add_annotation(x=pd.Timestamp(r.date), y=1, yref="paper", text=r.titre.replace("Pokémon ", "")[:22],
+            fig.add_annotation(x=pd.Timestamp(r.date), y=1, yref="paper", text=r.court,
                                textangle=-90, showarrow=False, xanchor="right", yanchor="top",
-                               font=dict(size=9, color=t.ENCRE_2))
+                               font=dict(size=10, color=t.ENCRE_2), bgcolor="rgba(255,253,247,.8)")
     return fig
 
 
@@ -54,6 +54,7 @@ def bloc_global():
                    hovertemplate="%{x|%d/%m/%Y} : %{y:,.0f} vues par jour<extra>redirections</extra>"),
     ])
     fig.update_yaxes(type="log", title="vues par jour (moyenne de la semaine, log)")
+    fig.update_layout(legend=dict(y=-.12, yanchor="top"))
     _reperes(fig)
 
     expl = _m("explications").set_index("explication")
@@ -146,7 +147,7 @@ def bloc_jeux():
                marker_cornerradius=3, hovertemplate="%{x} : %{y:+.0f} %<extra>autres générations</extra>"),
         go.Bar(x=j.jeu, y=(j["évolution génération du jeu"] - 1) * 100, name="la génération reprise par le jeu",
                marker_color=t.SAPIN, marker_cornerradius=3,
-               text=[("✓ " if p < .05 else "") + f"gén. {g}" for p, g in zip(j.p_holm, j["génération"])],
+               text=[("✓ " if p < .05 else "") + f"gén. {g}" for p, g in zip(j.p_placebo, j["génération"])],
                textposition="outside", hovertemplate="%{x} : %{y:+.0f} %<extra>génération du jeu</extra>"),
     ])
     fig.update_layout(barmode="group", showlegend=True)
@@ -154,10 +155,10 @@ def bloc_jeux():
     fig.add_hline(y=0, line_color=t.GRIS_FONCE, line_width=1)
     return t.question(
         "Un nouveau jeu fait-il revenir sa génération ?",
-        ["Un peu. Quand un jeu revient sur une ancienne génération (Let's Go, Diamant Étincelant et Perle Scintillante, "
-         "Légendes Z-A), ", html.Strong("cette génération gagne environ 15 à 20 % d'attention de plus que les autres"),
-         " le mois de la sortie. Réel, mais très loin de Pokémon GO. Ultra-Soleil et Ultra-Lune, une suite sortie un an "
-         "après Soleil et Lune, fait l'inverse."],
+        ["Un peu, parfois. Quand un jeu revient sur une ancienne génération, elle gagne autour de 20 % d'attention de "
+         "plus que les autres le mois de la sortie, mais ", html.Strong("seul Diamant Étincelant et Perle Scintillante se "
+                                                                       "distingue clairement des variations habituelles"),
+         ". Pour Let's Go et Légendes Z-A, des écarts de cette taille arrivent aussi sans jeu. Très loin de Pokémon GO."],
         t.graphe(fig, 360),
         methode=t.etapes([
             ("Seulement les jeux qui reprennent une génération existante",
@@ -165,10 +166,18 @@ def bloc_jeux():
              "sortie : on ne peut rien comparer. On garde donc 4 jeux.", "hors"),
             ("Avant / après, puis comparaison aux autres générations",
              "Pour chaque Pokémon : vues des 30 jours après la sortie, divisées par celles de 90 à 30 jours avant (pour ne "
-             "pas compter l'excitation des dernières annonces). Puis on compare la génération du jeu aux autres "
-             "(Mann-Whitney), avec la correction de Holm car on fait 4 tests. ✓ = significatif après correction. Légendes "
-             "Z-A va dans le même sens mais n'est pas significatif : seulement 20 Pokémon de 6e génération assez regardés.",
+             "pas compter l'excitation des dernières annonces). Puis on compare la génération du jeu aux autres.", "hors"),
+            ("Un test placebo, parce que le test classique se trompe",
+             "Un test de Mann-Whitney trouvait les 4 jeux « significatifs », parfois dans le mauvais sens. En refaisant le "
+             "calcul à des dates sans aucun jeu, il trouvait aussi très souvent des écarts : les Pokémon d'une même "
+             "génération bougent ensemble (événements Pokémon GO, anime, annonces), ils ne sont pas indépendants. On a donc "
+             "fait le même calcul à une centaine de fausses dates, deux ans autour de chaque sortie : une sortie n'a un "
+             "effet que si son écart dépasse presque tous ceux des fausses dates (✓ = mieux que 95 % d'entre elles).",
              "hors"),
+            ("Le cas Ultra-Soleil et Ultra-Lune",
+             "La 7e génération semble baisser à la sortie. Mais d'août à novembre 2017, elle était déjà 30 % au-dessus des "
+             "autres, avec la campagne d'annonces du jeu (nouvelles formes, Ultra-Chimères) : la période de référence tombe "
+             "en plein dedans, et ce qu'on voit, c'est la fin de cet emballement, pas un effet du jeu.", "hors"),
         ]),
     )
 

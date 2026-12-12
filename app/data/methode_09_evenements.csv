@@ -1,39 +1,39 @@
-titre,date,categorie
-Pokkén Tournament (Wii U),2016-03-18,annonce
-Pokémon GO,2016-07-06,repère
-Pokémon GO (Brésil et Amérique latine),2016-08-03,annonce
-Pokémon Sun and Moon,2016-11-18,repère
-Pokémon Ultra Sun and Ultra Moon,2017-11-17,repère
-"Pokkén Tournament DX, Pack One",2018-01-31,annonce
-"Pokkén Tournament DX, Pack Two",2018-03-23,annonce
-"Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!",2018-11-16,repère
-Détective Pikachu (film),2019-05-03,repère
-Pokémon Masters,2019-08-29,annonce
-Pokémon Sword and Shield,2019-11-15,repère
-Pokémon Presents (juin 2020),2020-06-17,annonce
-The Isle of Armor (Épée et Bouclier),2020-06-17,annonce
-Pokémon Presents (Pokémon Unite),2020-06-24,annonce
-The Crown Tundra (Épée et Bouclier),2020-10-23,annonce
-Pokémon Presents (25e anniversaire),2021-02-26,annonce
-Pokémon Presents (août 2021),2021-08-18,annonce
-Pokémon Unite (mobile),2021-09-22,annonce
-Pokémon Brilliant Diamond and Shining Pearl,2021-11-19,repère
-Pokémon Legends: Arceus,2022-01-28,repère
-Pokémon Presents (Écarlate et Violet annoncés),2022-02-27,annonce
-Pokémon Presents (août 2022),2022-08-03,annonce
-Pokémon Scarlet and Violet,2022-11-18,repère
-Pokémon Presents (février 2023),2023-02-27,annonce
-Pokémon Sleep,2023-07-17,annonce
-The Teal Mask (Écarlate et Violet),2023-09-13,annonce
-The Indigo Disk (Écarlate et Violet),2023-12-14,annonce
-Épilogue (Écarlate et Violet),2024-01-11,annonce
-Pokémon Presents (février 2024),2024-02-27,annonce
-Pokémon TCG Pocket (lancement test),2024-09-26,annonce
-Pokémon TCG Pocket,2024-10-30,annonce
-"Pokémon TCG Pocket, extension Mythical Island",2024-12-12,annonce
-Pokémon Presents (février 2025),2025-02-27,annonce
-Pokémon Presents (juillet 2025),2025-07-22,annonce
-Annonce de Mega Dimension,2025-09-12,annonce
-Pokémon Legends: Z-A,2025-10-16,repère
-Mega Dimension (Légendes Z-A),2025-12-10,annonce
-Pokémon Presents (30e anniversaire),2026-02-27,annonce
+date,titre,court,categorie
+2016-03-18,Pokkén Tournament (Wii U),,annonce
+2016-07-06,Pokémon GO,Pokémon GO,repère
+2016-08-03,Pokémon GO (Brésil et Amérique latine),,annonce
+2016-11-18,Pokémon Sun and Moon,Soleil / Lune,repère
+2017-11-17,Pokémon Ultra Sun and Ultra Moon,Ultra-Soleil / Ultra-Lune,repère
+2018-01-31,"Pokkén Tournament DX, Pack One",,annonce
+2018-03-23,"Pokkén Tournament DX, Pack Two",,annonce
+2018-11-16,"Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!",Let's Go,repère
+2019-05-03,Détective Pikachu (film),Détective Pikachu (film),repère
+2019-08-29,Pokémon Masters,,annonce
+2019-11-15,Pokémon Sword and Shield,Épée / Bouclier,repère
+2020-06-17,Pokémon Presents (juin 2020),,annonce
+2020-06-17,The Isle of Armor (Épée et Bouclier),,annonce
+2020-06-24,Pokémon Presents (Pokémon Unite),,annonce
+2020-10-23,The Crown Tundra (Épée et Bouclier),,annonce
+2021-02-26,Pokémon Presents (25e anniversaire),,annonce
+2021-08-18,Pokémon Presents (août 2021),,annonce
+2021-09-22,Pokémon Unite (mobile),,annonce
+2021-11-19,Pokémon Brilliant Diamond and Shining Pearl,Diamant Ét. / Perle Sc.,repère
+2022-01-28,Pokémon Legends: Arceus,Légendes Arceus,repère
+2022-02-27,Pokémon Presents (Écarlate et Violet annoncés),,annonce
+2022-08-03,Pokémon Presents (août 2022),,annonce
+2022-11-18,Pokémon Scarlet and Violet,Écarlate / Violet,repère
+2023-02-27,Pokémon Presents (février 2023),,annonce
+2023-07-17,Pokémon Sleep,,annonce
+2023-09-13,The Teal Mask (Écarlate et Violet),,annonce
+2023-12-14,The Indigo Disk (Écarlate et Violet),,annonce
+2024-01-11,Épilogue (Écarlate et Violet),,annonce
+2024-02-27,Pokémon Presents (février 2024),,annonce
+2024-09-26,Pokémon TCG Pocket (lancement test),,annonce
+2024-10-30,Pokémon TCG Pocket,,annonce
+2024-12-12,"Pokémon TCG Pocket, extension Mythical Island",,annonce
+2025-02-27,Pokémon Presents (février 2025),,annonce
+2025-07-22,Pokémon Presents (juillet 2025),,annonce
+2025-09-12,Annonce de Mega Dimension,,annonce
+2025-10-16,Pokémon Legends: Z-A,Légendes Z-A,repère
+2025-12-10,Mega Dimension (Légendes Z-A),,annonce
+2026-02-27,Pokémon Presents (30e anniversaire),,annonce
