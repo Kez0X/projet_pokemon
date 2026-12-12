@@ -22,12 +22,3 @@ dash.register_page(
          "Une typologie des Pokémon (k-means, GMM, DBSCAN, CAH) et la popularité de chaque groupe"],
         "obalie"),
 )
-
-dash.register_page(
-    "temps", path="/temps", name="Dans le temps", order=8,
-    layout=lambda: t.cadeau_ferme(
-        "Dans le temps", "Lucas",
-        ["La popularité monte-t-elle à la sortie d'un jeu, d'un film ou d'un Community Day ?",
-         "Attention : les vues Wikipedia ont été écartées le 17/11, il faut choisir une autre série."],
-        "stalgamin"),
-)
