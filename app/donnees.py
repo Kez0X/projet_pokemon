@@ -1,6 +1,6 @@
 """Chargement des résultats des notebooks pour le dashboard.
 
-L'app ne lit que les petits fichiers exportés par les notebooks 01 à 08, copiés dans app/data/
+L'app ne lit que les petits fichiers exportés par les notebooks 01 à 09, copiés dans app/data/
 par scripts/exporter_dashboard.py (app/data/ est versionné, pour pouvoir déployer l'app sur Vercel).
 Les images officielles sont chargées depuis le dépôt GitHub de PokéAPI (comme scripts/download_sprites.py).
 """

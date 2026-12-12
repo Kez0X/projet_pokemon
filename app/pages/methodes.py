@@ -11,8 +11,9 @@ METHODES = [
      "Classement, Sur / sous-cotés, Les noms"),
     ("Régression linéaire et résidus", "Popularité prévue par les effets attendus, puis top / flop des résidus",
      "Sur / sous-cotés"),
-    ("Clustering", "k-means sur les pixels (coude, silhouette) ; CAH Ward et k-means sur les pays",
-     "Design ou nostalgie, Le monde"),
+    ("Clustering", "k-means sur les pixels (coude, silhouette) ; CAH Ward et k-means sur les pays ; "
+     "familles de courbes d'attention dans le temps",
+     "Design ou nostalgie, Le monde, Dans le temps"),
     ("Analyse en composantes principales", "12 variables de design, trajectoire des générations",
      "Design ou nostalgie"),
     ("Réseaux", "Graphe des k plus proches voisins, communautés de Louvain, centralités",
@@ -21,9 +22,13 @@ METHODES = [
      "Le réseau, Le monde"),
     ("Statistique spatiale", "Indice de Moran et LISA",
      "Le monde"),
+    ("Séries temporelles (hors cours)", "Vues Wikipedia jour par jour, nettoyage des robots, repérage des pics, "
+     "comparaisons avant / après un événement avec un groupe de contrôle",
+     "Dans le temps"),
     ("Tests (hors cours)", "Transcription phonétique (espeak-ng), test du signe sur les lignées d'évolution, "
-     "Mann-Whitney, Kruskal-Wallis, tests par permutation, correction de Holm pour les tests multiples",
-     "Les noms, Le réseau"),
+     "Mann-Whitney, Kruskal-Wallis, tests par permutation, test placebo (fausses dates), correction de Holm pour "
+     "les tests multiples",
+     "Les noms, Le réseau, Dans le temps"),
 ]
 
 SOURCES = [
@@ -34,6 +39,8 @@ SOURCES = [
     ("Pokémon of the Year 2020", "Top 30 par région, plus de 6,6 millions de votes"),
     ("TheToyZone 2024", "Pokémon favori par pays et génération (pour comparer)"),
     ("Natural Earth", "Contours et voisinages des pays"),
+    ("Wikipedia (API Pageviews)", "Vues journalières de la page de chaque Pokémon, juillet 2015 à novembre 2026"),
+    ("Wikipedia (relevé à la main)", "Dates des annonces (Pokémon Presents), contenus additionnels et jeux mobiles"),
 ]
 
 
@@ -57,7 +64,7 @@ def layout():
             html.Div(className="ruban"),
             html.H2("Les sources", className="question"),
             tableau(["Source", "Contenu"], SOURCES),
-            html.P("Le détail de la collecte est dans docs/sources_donnees.md, et chaque analyse dans les notebooks 01 à 08.",
+            html.P("Le détail de la collecte est dans docs/sources_donnees.md, et chaque analyse dans les notebooks 01 à 09.",
                    className="note"),
         ]),
         html.Section(className="carte-question", children=[
