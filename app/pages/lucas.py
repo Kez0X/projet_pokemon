@@ -12,13 +12,3 @@ dash.register_page(
          "Les effets attendus : génération, stade d'évolution, starter, légendaire, type"],
         "cerfrousse"),
 )
-
-dash.register_page(
-    "biologie", path="/biologie", name="Biologie", order=5,
-    layout=lambda: t.cadeau_ferme(
-        "Biologie", "Lucas (notebook) et Luka (page)",
-        ["Le Feu est-il rouge ? (types × couleurs)",
-         "Les petits Pokémon « mignons » sont-ils plus aimés ?",
-         "Une typologie des Pokémon (k-means, GMM, DBSCAN, CAH) et la popularité de chaque groupe"],
-        "obalie"),
-)
