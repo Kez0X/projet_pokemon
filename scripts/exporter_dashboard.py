@@ -13,7 +13,7 @@ CIBLE = RACINE / "app" / "data"
 FICHIERS = [
     "table_maitre.csv", "popularite_sources.csv", "sur_sous_cotes.csv", "couleurs_sprites.csv",
     "noms_variables.csv", "pca_conception.csv", "reseau_noeuds.csv", "reseau_aretes.csv",
-    "pays_profils.csv", "trends_ratio_gengar_pays.csv", "temps_pokemon_mois.csv", "temps_pics.csv",
+    "pays_profils.csv", "trends_ratio_gengar_pays.csv", "temps_pokemon_mois.csv", "temps_pics.csv", "biologie.csv",
 ]
 
 
