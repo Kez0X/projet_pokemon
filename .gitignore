@@ -6,6 +6,7 @@ data/raw/*
 !data/raw/pokemon_of_the_year_2020/
 !data/raw/starters/
 !data/raw/dictionnaire/
+!data/raw/annonces/
 data/processed/
 *.part
 

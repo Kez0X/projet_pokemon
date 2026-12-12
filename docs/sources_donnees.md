@@ -16,6 +16,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/download_naturalearth.py
 .venv/bin/python scripts/download_poty_2020.py           # résultats publiés du site officiel (versionnés)
 .venv/bin/python scripts/download_wikipedia_vues.py      # ~1 h (l'API impose des pauses), reprend où il s'est arrêté
+.venv/bin/python scripts/build_annonces.py               # événements relevés à la main (versionnés)
 ```
 
 Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 pour les vues Wikipedia). Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger (Johto Times, Pokémon of the Year 2020, starters) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
@@ -182,7 +183,16 @@ Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 
   - beaucoup de redirections n'existent que depuis l'annonce de leur génération (2019 pour la 8e, 2022 pour la 9e) ;
   - c'est Wikipedia **anglais** : surtout des lecteurs anglophones, et on mesure l'attention (ce qu'on lit), pas l'affection.
 - **Contenu** : 1 025 Pokémon, 3 056 114 lignes (dex, date, vues).
-- **Sorties** : `data/raw/wikipedia/titres.csv`, `data/raw/wikipedia/vues_journalieres.csv.gz` (et un fichier par Pokémon dans `data/raw/wikipedia/vues/`)
+- **Contrôle** : les vues des 9 pages *List of generation … Pokémon* (vers lesquelles pointent la plupart des redirections), disponibles depuis fin décembre 2016. Elles servent à repérer les pics « collectifs » qui touchent beaucoup de redirections sans toucher les listes (robots probables, voir le notebook 09).
+- **Sorties** : `data/raw/wikipedia/titres.csv`, `data/raw/wikipedia/vues_journalieres.csv.gz` (et un fichier par Pokémon dans `data/raw/wikipedia/vues/`), `data/raw/wikipedia/vues_listes.csv`
+
+## 11. Événements relevés à la main : annonces, contenus additionnels, jeux mobiles
+
+- **Pourquoi** : l'exploration des vues Wikipedia (notebook 09) montrait beaucoup de pics sans événement connu ; les sorties des jeux principaux et des films ne suffisaient pas.
+- **Source** : Wikipedia anglais, relevé à la main le 12/12/2026 (`scripts/build_annonces.py`). Pour les **Pokémon Presents**, on a cherché « Pokémon Presents » dans tout Wikipedia (API de recherche) et gardé les dates données explicitement pour une présentation ; pour les **contenus additionnels** et les **jeux mobiles**, la date de sortie de l'article du jeu. Chaque ligne garde la phrase de l'article, pour pouvoir vérifier.
+- **Limites** : la liste des Pokémon Presents est **incomplète** (Bulbapedia, qui a la liste complète, refuse les requêtes automatiques ; la présentation d'août 2023 n'a pas de date précise sur Wikipedia), et les « Pokémon Direct » d'avant 2020 n'y sont pas.
+- **Contenu** : 28 événements (12 présentations, 9 contenus additionnels, 7 sorties de jeux).
+- **Sortie** : `data/raw/annonces/annonces.csv` (versionné, puisque relevé à la main)
 
 ## Travaux scientifiques et état de l'art
 

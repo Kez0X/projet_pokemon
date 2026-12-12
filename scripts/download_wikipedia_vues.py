@@ -17,8 +17,13 @@ Sources :
    avait bloqué la collecte du 17/11. Chaque Pokémon est enregistré dans un fichier à part : on peut relancer le
    script, il reprend où il s'est arrêté.
 
+3. Les 9 pages « List of generation … Pokémon », vers lesquelles pointent la plupart des redirections : elles
+   servent de contrôle (si beaucoup de redirections montent ensemble mais pas les listes, ce n'est sans doute pas
+   un intérêt humain).
+
 Sorties : data/raw/wikipedia/titres.csv, data/raw/wikipedia/vues/<dex>.csv,
-          data/raw/wikipedia/vues_journalieres.csv.gz (dex, date, vues)
+          data/raw/wikipedia/vues_journalieres.csv.gz (dex, date, vues),
+          data/raw/wikipedia/vues_listes.csv (date, generation, vues)
 """
 import time
 from pathlib import Path
@@ -115,6 +120,16 @@ def vues(titre, fin):
     return pd.DataFrame({"date": [pd.to_datetime(i["timestamp"][:8]) for i in it], "vues": [i["views"] for i in it]})
 
 
+def telecharger_listes(fin):
+    """Vues des 9 pages « List of generation … Pokémon »."""
+    lignes = []
+    for g, romain in enumerate(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"], 1):
+        lignes.append(vues(f"List of generation {romain} Pokémon", fin).assign(generation=g))
+        time.sleep(PAUSE)
+    pd.concat(lignes)[["date", "generation", "vues"]].to_csv(SORTIE / "vues_listes.csv", index=False)
+    print("listes des générations → vues_listes.csv")
+
+
 def main():
     (SORTIE / "vues").mkdir(parents=True, exist_ok=True)
     f_titres = SORTIE / "titres.csv"
@@ -137,6 +152,8 @@ def main():
                       for f in sorted((SORTIE / "vues").glob("*.csv"))])
     tout[["dex", "date", "vues"]].sort_values(["dex", "date"]).to_csv(SORTIE / "vues_journalieres.csv.gz", index=False)
     print(f"{tout.dex.nunique()} Pokémon, {len(tout)} lignes → vues_journalieres.csv.gz")
+    if not (SORTIE / "vues_listes.csv").exists():
+        telecharger_listes(fin)
 
 
 if __name__ == "__main__":
