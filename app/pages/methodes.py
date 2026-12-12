@@ -9,13 +9,17 @@ dash.register_page(__name__, path="/methodes", name="Méthodes", order=9)
 METHODES = [
     ("Exploration et préparation", "Table maître, percentiles, intervalles de confiance de Wilson, corrélation de Spearman",
      "Classement, Sur / sous-cotés, Les noms"),
-    ("Régression linéaire et résidus", "Popularité prévue par les effets attendus, puis top / flop des résidus",
-     "Sur / sous-cotés"),
+    ("Régression linéaire et résidus", "Popularité prévue par les effets attendus, puis top / flop des résidus ; "
+     "loi d'échelle taille / poids, indice de « mignon » contre puissance, conclusions de Le Vaillant (2020)",
+     "Sur / sous-cotés, Biologie"),
     ("Clustering", "k-means sur les pixels (coude, silhouette) ; CAH Ward et k-means sur les pays ; "
-     "familles de courbes d'attention dans le temps",
-     "Design ou nostalgie, Le monde, Dans le temps"),
+     "familles de courbes d'attention dans le temps ; typologie biologique comparant k-means, CAH, mélange gaussien "
+     "(GMM) et DBSCAN",
+     "Design ou nostalgie, Le monde, Dans le temps, Biologie"),
     ("Analyse en composantes principales", "12 variables de design, trajectoire des générations",
      "Design ou nostalgie"),
+    ("Analyse factorielle des correspondances", "Types et couleurs sur un même plan (le Feu est-il rouge ?)",
+     "Biologie"),
     ("Réseaux", "Graphe des k plus proches voisins, communautés de Louvain, centralités",
      "Le réseau"),
     ("Plongements et projections", "node2vec (marches aléatoires + Word2Vec), t-SNE, MDS",
@@ -26,9 +30,9 @@ METHODES = [
      "comparaisons avant / après un événement avec un groupe de contrôle",
      "Dans le temps"),
     ("Tests (hors cours)", "Transcription phonétique (espeak-ng), test du signe sur les lignées d'évolution, "
-     "Mann-Whitney, Kruskal-Wallis, tests par permutation, test placebo (fausses dates), correction de Holm pour "
-     "les tests multiples",
-     "Les noms, Le réseau, Dans le temps"),
+     "Mann-Whitney, Kruskal-Wallis, test exact de Fisher, Brown-Forsythe, tests par permutation, test placebo "
+     "(fausses dates), correction de Holm pour les tests multiples",
+     "Les noms, Le réseau, Dans le temps, Biologie"),
 ]
 
 SOURCES = [
@@ -64,7 +68,7 @@ def layout():
             html.Div(className="ruban"),
             html.H2("Les sources", className="question"),
             tableau(["Source", "Contenu"], SOURCES),
-            html.P("Le détail de la collecte est dans docs/sources_donnees.md, et chaque analyse dans les notebooks 01 à 09.",
+            html.P("Le détail de la collecte est dans docs/sources_donnees.md, et chaque analyse dans les notebooks 01 à 10.",
                    className="note"),
         ]),
         html.Section(className="carte-question", children=[
