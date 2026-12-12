@@ -142,24 +142,35 @@ def bloc_go():
 # ---------- 3. Les jeux ----------
 def bloc_jeux():
     j = _m("jeux")
+    # le verdict de chaque jeu, d'après le test placebo (et le cas Ultra-Soleil / Ultra-Lune, expliqué dans la méthode)
+    fausse_baisse = j["rang-bisérial"] < 0
+    net = (j.p_placebo < .05) & ~fausse_baisse
+    etiquette = [f"✓ gén. {g}" if n else (f"gén. {g} : pas un effet du jeu" if f else f"gén. {g} : pas concluant")
+                 for g, n, f in zip(j["génération"], net, fausse_baisse)]
     fig = go.Figure([
         go.Bar(x=j.jeu, y=(j["évolution autres"] - 1) * 100, name="les autres générations", marker_color=t.GRIS,
                marker_cornerradius=3, hovertemplate="%{x} : %{y:+.0f} %<extra>autres générations</extra>"),
         go.Bar(x=j.jeu, y=(j["évolution génération du jeu"] - 1) * 100, name="la génération reprise par le jeu",
-               marker_color=t.SAPIN, marker_cornerradius=3,
-               text=[("✓ " if p < .05 else "") + f"gén. {g}" for p, g in zip(j.p_placebo, j["génération"])],
-               textposition="outside", hovertemplate="%{x} : %{y:+.0f} %<extra>génération du jeu</extra>"),
+               marker=dict(color=[t.SAPIN if n else (t.GRIS_FONCE if f else "#8fc1a9") for n, f in zip(net, fausse_baisse)],
+                           pattern_shape=["" if n else "/" for n in net], cornerradius=3),
+               text=etiquette, textposition="outside", textfont=dict(size=11),
+               hovertemplate="%{x} : %{y:+.0f} %<extra>génération du jeu</extra>"),
     ])
     fig.update_layout(barmode="group", showlegend=True)
-    fig.update_yaxes(title="évolution des vues le mois de la sortie (%)", ticksuffix=" %")
+    fig.update_yaxes(title="évolution des vues le mois de la sortie (%)", ticksuffix=" %",
+                     range=[min(-30, (j["évolution génération du jeu"].min() - 1) * 100 - 12), 45])
     fig.add_hline(y=0, line_color=t.GRIS_FONCE, line_width=1)
+    note = html.P("✓ = la génération du jeu monte plus que les autres, et plus qu'à presque toutes les dates sans jeu "
+                  "(test placebo). Hachuré = l'écart existe, mais des écarts de cette taille arrivent aussi sans jeu. "
+                  "Pour Ultra-Soleil et Ultra-Lune, la « baisse » est la fin de la campagne d'annonces de l'été 2017 "
+                  "(voir la méthode), pas un effet du jeu.", className="note")
     return t.question(
         "Un nouveau jeu fait-il revenir sa génération ?",
         ["Un peu, parfois. Quand un jeu revient sur une ancienne génération, elle gagne autour de 20 % d'attention de "
          "plus que les autres le mois de la sortie, mais ", html.Strong("seul Diamant Étincelant et Perle Scintillante se "
                                                                        "distingue clairement des variations habituelles"),
          ". Pour Let's Go et Légendes Z-A, des écarts de cette taille arrivent aussi sans jeu. Très loin de Pokémon GO."],
-        t.graphe(fig, 360),
+        html.Div([t.graphe(fig, 380), note]),
         methode=t.etapes([
             ("Seulement les jeux qui reprennent une génération existante",
              "Pour un jeu qui introduit une nouvelle génération, les pages de ses Pokémon n'existent pas encore avant la "
