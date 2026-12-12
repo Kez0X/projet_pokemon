@@ -1,0 +1,1026 @@
+dex,nom_en,titre,page_arrivee,article_propre
+1,Bulbasaur,Bulbasaur,Bulbasaur,True
+2,Ivysaur,Ivysaur,List of generation I Pokémon,False
+3,Venusaur,Venusaur,List of generation I Pokémon,False
+4,Charmander,Charmander,Charmander,True
+5,Charmeleon,Charmeleon,List of generation I Pokémon,False
+6,Charizard,Charizard,Charizard,True
+7,Squirtle,Squirtle,Squirtle,True
+8,Wartortle,Wartortle,List of generation I Pokémon,False
+9,Blastoise,Blastoise,Blastoise,True
+10,Caterpie,Caterpie,List of generation I Pokémon,False
+11,Metapod,Metapod,List of generation I Pokémon,False
+12,Butterfree,Butterfree,Butterfree,True
+13,Weedle,Weedle,List of generation I Pokémon,False
+14,Kakuna,Kakuna (Pokémon),List of generation I Pokémon,False
+15,Beedrill,Beedrill,List of generation I Pokémon,False
+16,Pidgey,Pidgey (Pokémon),List of generation I Pokémon,False
+17,Pidgeotto,Pidgeotto,List of generation I Pokémon,False
+18,Pidgeot,Pidgeot,List of generation I Pokémon,False
+19,Rattata,Rattata,List of generation I Pokémon,False
+20,Raticate,Raticate,List of generation I Pokémon,False
+21,Spearow,Spearow,List of generation I Pokémon,False
+22,Fearow,Fearow,List of generation I Pokémon,False
+23,Ekans,Ekans,List of generation I Pokémon,False
+24,Arbok,Arbok,List of generation I Pokémon,False
+25,Pikachu,Pikachu,Pikachu,True
+26,Raichu,Raichu,Raichu,True
+27,Sandshrew,Sandshrew,List of generation I Pokémon,False
+28,Sandslash,Sandslash,List of generation I Pokémon,False
+29,Nidoran♀,Nidoran♀,List of generation I Pokémon,False
+30,Nidorina,Nidorina,List of generation I Pokémon,False
+31,Nidoqueen,Nidoqueen,List of generation I Pokémon,False
+32,Nidoran♂,Nidoran♂,List of generation I Pokémon,False
+33,Nidorino,Nidorino,List of generation I Pokémon,False
+34,Nidoking,Nidoking,List of generation I Pokémon,False
+35,Clefairy,Clefairy,List of generation I Pokémon,False
+36,Clefable,Clefable,List of generation I Pokémon,False
+37,Vulpix,Vulpix,List of generation I Pokémon,False
+38,Ninetales,Ninetales,Ninetales,True
+39,Jigglypuff,Jigglypuff,Jigglypuff,True
+40,Wigglytuff,Wigglytuff,List of generation I Pokémon,False
+41,Zubat,Zubat (Pokémon),List of generation I Pokémon,False
+42,Golbat,Golbat,List of generation I Pokémon,False
+43,Oddish,Oddish,List of generation I Pokémon,False
+44,Gloom,Gloom (Pokémon),List of generation I Pokémon,False
+45,Vileplume,Vileplume,List of generation I Pokémon,False
+46,Paras,Paras (Pokémon),List of generation I Pokémon,False
+47,Parasect,Parasect,Parasect,True
+48,Venonat,Venonat,List of generation I Pokémon,False
+49,Venomoth,Venomoth,List of generation I Pokémon,False
+50,Diglett,Diglett,Diglett and Dugtrio,False
+51,Dugtrio,Dugtrio,Diglett and Dugtrio,False
+52,Meowth,Meowth,Meowth,True
+53,Persian,Persian (Pokémon),List of generation I Pokémon,False
+54,Psyduck,Psyduck,Psyduck,True
+55,Golduck,Golduck,List of generation I Pokémon,False
+56,Mankey,Mankey,List of generation I Pokémon,False
+57,Primeape,Primeape,List of generation I Pokémon,False
+58,Growlithe,Growlithe,List of generation I Pokémon,False
+59,Arcanine,Arcanine,List of generation I Pokémon,False
+60,Poliwag,Poliwag,List of generation I Pokémon,False
+61,Poliwhirl,Poliwhirl,List of generation I Pokémon,False
+62,Poliwrath,Poliwrath,List of generation I Pokémon,False
+63,Abra,Abra (Pokémon),List of generation I Pokémon,False
+64,Kadabra,Kadabra,List of generation I Pokémon,False
+65,Alakazam,Alakazam (Pokémon),List of generation I Pokémon,False
+66,Machop,Machop,List of generation I Pokémon,False
+67,Machoke,Machoke,List of generation I Pokémon,False
+68,Machamp,Machamp,List of generation I Pokémon,False
+69,Bellsprout,Bellsprout,List of generation I Pokémon,False
+70,Weepinbell,Weepinbell,List of generation I Pokémon,False
+71,Victreebel,Victreebel,List of generation I Pokémon,False
+72,Tentacool,Tentacool,List of generation I Pokémon,False
+73,Tentacruel,Tentacruel,List of generation I Pokémon,False
+74,Geodude,Geodude,List of generation I Pokémon,False
+75,Graveler,Graveler,List of generation I Pokémon,False
+76,Golem,Golem (Pokémon),List of generation I Pokémon,False
+77,Ponyta,Ponyta,List of generation I Pokémon,False
+78,Rapidash,Rapidash,List of generation I Pokémon,False
+79,Slowpoke,Slowpoke,Slowpoke,True
+80,Slowbro,Slowbro,List of generation I Pokémon,False
+81,Magnemite,Magnemite,List of generation I Pokémon,False
+82,Magneton,Magneton (Pokémon),List of generation I Pokémon,False
+83,Farfetch'd,Farfetch'd,List of generation I Pokémon,False
+84,Doduo,Doduo,List of generation I Pokémon,False
+85,Dodrio,Dodrio,List of generation I Pokémon,False
+86,Seel,Seel (Pokémon),List of generation I Pokémon,False
+87,Dewgong,Dewgong,List of generation I Pokémon,False
+88,Grimer,Grimer,List of generation I Pokémon,False
+89,Muk,Muk (Pokémon),List of generation I Pokémon,False
+90,Shellder,Shellder,List of generation I Pokémon,False
+91,Cloyster,Cloyster,List of generation I Pokémon,False
+92,Gastly,Gastly,List of generation I Pokémon,False
+93,Haunter,Haunter (Pokémon),Haunter (Pokémon),True
+94,Gengar,Gengar,Gengar,True
+95,Onix,Onix (Pokémon),List of generation I Pokémon,False
+96,Drowzee,Drowzee,List of generation I Pokémon,False
+97,Hypno,Hypno,List of generation I Pokémon,False
+98,Krabby,Krabby,List of generation I Pokémon,False
+99,Kingler,Kingler,List of generation I Pokémon,False
+100,Voltorb,Voltorb,Voltorb,True
+101,Electrode,Electrode (Pokémon),List of generation I Pokémon,False
+102,Exeggcute,Exeggcute,List of generation I Pokémon,False
+103,Exeggutor,Exeggutor,List of generation I Pokémon,False
+104,Cubone,Cubone,Cubone,True
+105,Marowak,Marowak (Pokémon),List of generation I Pokémon,False
+106,Hitmonlee,Hitmonlee,List of generation I Pokémon,False
+107,Hitmonchan,Hitmonchan,List of generation I Pokémon,False
+108,Lickitung,Lickitung,List of generation I Pokémon,False
+109,Koffing,Koffing,List of generation I Pokémon,False
+110,Weezing,Weezing,Weezing,True
+111,Rhyhorn,Rhyhorn,List of generation I Pokémon,False
+112,Rhydon,Rhydon,List of generation I Pokémon,False
+113,Chansey,Chansey,List of generation I Pokémon,False
+114,Tangela,Tangela,List of generation I Pokémon,False
+115,Kangaskhan,Kangaskhan,List of generation I Pokémon,False
+116,Horsea,Horsea (Pokémon),List of generation I Pokémon,False
+117,Seadra,Seadra,List of generation I Pokémon,False
+118,Goldeen,Goldeen,List of generation I Pokémon,False
+119,Seaking,Seaking,List of generation I Pokémon,False
+120,Staryu,Staryu,List of generation I Pokémon,False
+121,Starmie,Starmie,Starmie,True
+122,Mr. Mime,Mr. Mime,Mr. Mime,True
+123,Scyther,Scyther,List of generation I Pokémon,False
+124,Jynx,Jynx,Jynx,True
+125,Electabuzz,Electabuzz,List of generation I Pokémon,False
+126,Magmar,Magmar (Pokémon),List of generation I Pokémon,False
+127,Pinsir,Pinsir,Pinsir,True
+128,Tauros,Tauros (Pokémon),List of generation I Pokémon,False
+129,Magikarp,Magikarp,Magikarp and Gyarados,False
+130,Gyarados,Gyarados,Magikarp and Gyarados,False
+131,Lapras,Lapras,List of generation I Pokémon,False
+132,Ditto,Ditto (Pokémon),Ditto (Pokémon),True
+133,Eevee,Eevee,Eevee,True
+134,Vaporeon,Vaporeon,List of generation I Pokémon,False
+135,Jolteon,Jolteon,List of generation I Pokémon,False
+136,Flareon,Flareon,List of generation I Pokémon,False
+137,Porygon,Porygon,List of generation I Pokémon,False
+138,Omanyte,Omanyte,List of generation I Pokémon,False
+139,Omastar,Omastar,List of generation I Pokémon,False
+140,Kabuto,Kabuto (Pokémon),List of generation I Pokémon,False
+141,Kabutops,Kabutops,List of generation I Pokémon,False
+142,Aerodactyl,Aerodactyl (Pokémon),List of generation I Pokémon,False
+143,Snorlax,Snorlax,Snorlax,True
+144,Articuno,Articuno,List of generation I Pokémon,False
+145,Zapdos,Zapdos,List of generation I Pokémon,False
+146,Moltres,Moltres,List of generation I Pokémon,False
+147,Dratini,Dratini,List of generation I Pokémon,False
+148,Dragonair,Dragonair (Pokémon),List of generation I Pokémon,False
+149,Dragonite,Dragonite,Dragonite,True
+150,Mewtwo,Mewtwo,Mewtwo,True
+151,Mew,Mew (Pokémon),Mew (Pokémon),True
+152,Chikorita,Chikorita,List of generation II Pokémon,False
+153,Bayleef,Bayleef,List of generation II Pokémon,False
+154,Meganium,Meganium,List of generation II Pokémon,False
+155,Cyndaquil,Cyndaquil,List of generation II Pokémon,False
+156,Quilava,Quilava,List of generation II Pokémon,False
+157,Typhlosion,Typhlosion,Typhlosion,True
+158,Totodile,Totodile,List of generation II Pokémon,False
+159,Croconaw,Croconaw,List of generation II Pokémon,False
+160,Feraligatr,Feraligatr,List of generation II Pokémon,False
+161,Sentret,Sentret,List of generation II Pokémon,False
+162,Furret,Furret,List of generation II Pokémon,False
+163,Hoothoot,Hoothoot,List of generation II Pokémon,False
+164,Noctowl,Noctowl,List of generation II Pokémon,False
+165,Ledyba,Ledyba,List of generation II Pokémon,False
+166,Ledian,Ledian,List of generation II Pokémon,False
+167,Spinarak,Spinarak,List of generation II Pokémon,False
+168,Ariados,Ariados,List of generation II Pokémon,False
+169,Crobat,Crobat,List of generation II Pokémon,False
+170,Chinchou,Chinchou (Pokémon),List of generation II Pokémon,False
+171,Lanturn,Lanturn,List of generation II Pokémon,False
+172,Pichu,Pichu,List of generation II Pokémon,False
+173,Cleffa,Cleffa,List of generation II Pokémon,False
+174,Igglybuff,Igglybuff,List of generation II Pokémon,False
+175,Togepi,Togepi,List of generation II Pokémon,False
+176,Togetic,Togetic,List of generation II Pokémon,False
+177,Natu,Natu (Pokémon),List of generation II Pokémon,False
+178,Xatu,Xatu,List of generation II Pokémon,False
+179,Mareep,Mareep,List of generation II Pokémon,False
+180,Flaaffy,Flaaffy,List of generation II Pokémon,False
+181,Ampharos,Ampharos,List of generation II Pokémon,False
+182,Bellossom,Bellossom,List of generation II Pokémon,False
+183,Marill,Marill,List of generation II Pokémon,False
+184,Azumarill,Azumarill,List of generation II Pokémon,False
+185,Sudowoodo,Sudowoodo (Pokémon),List of generation II Pokémon,False
+186,Politoed,Politoed,List of generation II Pokémon,False
+187,Hoppip,Hoppip,List of generation II Pokémon,False
+188,Skiploom,Skiploom,List of generation II Pokémon,False
+189,Jumpluff,Jumpluff,List of generation II Pokémon,False
+190,Aipom,Aipom,List of generation II Pokémon,False
+191,Sunkern,Sunkern,List of generation II Pokémon,False
+192,Sunflora,Sunflora,List of generation II Pokémon,False
+193,Yanma,Yanma,List of generation II Pokémon,False
+194,Wooper,Wooper,Wooper,True
+195,Quagsire,Quagsire,List of generation II Pokémon,False
+196,Espeon,Espeon,List of generation II Pokémon,False
+197,Umbreon,Umbreon,List of generation II Pokémon,False
+198,Murkrow,Murkrow,List of generation II Pokémon,False
+199,Slowking,Slowking,List of generation II Pokémon,False
+200,Misdreavus,Misdreavus,List of generation II Pokémon,False
+201,Unown,Unown,Unown,True
+202,Wobbuffet,Wobbuffet (Pokémon),List of generation II Pokémon,False
+203,Girafarig,Girafarig,List of generation II Pokémon,False
+204,Pineco,Pineco,List of generation II Pokémon,False
+205,Forretress,Forretress,List of generation II Pokémon,False
+206,Dunsparce,Dunsparce,List of generation II Pokémon,False
+207,Gligar,Gligar,List of generation II Pokémon,False
+208,Steelix,Steelix,List of generation II Pokémon,False
+209,Snubbull,Snubbull,List of generation II Pokémon,False
+210,Granbull,Granbull,List of generation II Pokémon,False
+211,Qwilfish,Qwilfish,List of generation II Pokémon,False
+212,Scizor,Scizor,List of generation II Pokémon,False
+213,Shuckle,Shuckle (Pokémon),List of generation II Pokémon,False
+214,Heracross,Heracross,Heracross,True
+215,Sneasel,Sneasel,List of generation II Pokémon,False
+216,Teddiursa,Teddiursa,List of generation II Pokémon,False
+217,Ursaring,Ursaring,List of generation II Pokémon,False
+218,Slugma,Slugma,List of generation II Pokémon,False
+219,Magcargo,Magcargo,List of generation II Pokémon,False
+220,Swinub,Swinub,List of generation II Pokémon,False
+221,Piloswine,Piloswine,List of generation II Pokémon,False
+222,Corsola,Corsola,List of generation II Pokémon,False
+223,Remoraid,Remoraid,List of generation II Pokémon,False
+224,Octillery,Octillery,List of generation II Pokémon,False
+225,Delibird,Delibird,Delibird,True
+226,Mantine,Mantine,List of generation II Pokémon,False
+227,Skarmory,Skarmory,List of generation II Pokémon,False
+228,Houndour,Houndour,List of generation II Pokémon,False
+229,Houndoom,Houndoom,List of generation II Pokémon,False
+230,Kingdra,Kingdra,List of generation II Pokémon,False
+231,Phanpy,Phanpy,List of generation II Pokémon,False
+232,Donphan,Donphan,List of generation II Pokémon,False
+233,Porygon2,Porygon2,List of generation II Pokémon,False
+234,Stantler,Stantler,List of generation II Pokémon,False
+235,Smeargle,Smeargle (Pokémon),List of generation II Pokémon,False
+236,Tyrogue,Tyrogue,List of generation II Pokémon,False
+237,Hitmontop,Hitmontop,List of generation II Pokémon,False
+238,Smoochum,Smoochum,List of generation II Pokémon,False
+239,Elekid,Elekid,List of generation II Pokémon,False
+240,Magby,Magby,List of generation II Pokémon,False
+241,Miltank,Miltank,List of generation II Pokémon,False
+242,Blissey,Blissey,List of generation II Pokémon,False
+243,Raikou,Raikou,List of generation II Pokémon,False
+244,Entei,Entei,List of generation II Pokémon,False
+245,Suicune,Suicune,List of generation II Pokémon,False
+246,Larvitar,Larvitar,List of generation II Pokémon,False
+247,Pupitar,Pupitar,List of generation II Pokémon,False
+248,Tyranitar,Tyranitar,List of generation II Pokémon,False
+249,Lugia,Lugia,List of generation II Pokémon,False
+250,Ho-Oh,Ho-Oh,List of generation II Pokémon,False
+251,Celebi,Celebi (Pokémon),List of generation II Pokémon,False
+252,Treecko,Treecko,List of generation III Pokémon,False
+253,Grovyle,Grovyle,List of generation III Pokémon,False
+254,Sceptile,Sceptile,List of generation III Pokémon,False
+255,Torchic,Torchic,List of generation III Pokémon,False
+256,Combusken,Combusken,List of generation III Pokémon,False
+257,Blaziken,Blaziken,Blaziken,True
+258,Mudkip,Mudkip,List of generation III Pokémon,False
+259,Marshtomp,Marshtomp,List of generation III Pokémon,False
+260,Swampert,Swampert,List of generation III Pokémon,False
+261,Poochyena,Poochyena,List of generation III Pokémon,False
+262,Mightyena,Mightyena,List of generation III Pokémon,False
+263,Zigzagoon,Zigzagoon,List of generation III Pokémon,False
+264,Linoone,Linoone,List of generation III Pokémon,False
+265,Wurmple,Wurmple,List of generation III Pokémon,False
+266,Silcoon,Silcoon,List of generation III Pokémon,False
+267,Beautifly,Beautifly,List of generation III Pokémon,False
+268,Cascoon,Cascoon,List of generation III Pokémon,False
+269,Dustox,Dustox,List of generation III Pokémon,False
+270,Lotad,Lotad,List of generation III Pokémon,False
+271,Lombre,Lombre,List of generation III Pokémon,False
+272,Ludicolo,Ludicolo,List of generation III Pokémon,False
+273,Seedot,Seedot,List of generation III Pokémon,False
+274,Nuzleaf,Nuzleaf,List of generation III Pokémon,False
+275,Shiftry,Shiftry,List of generation III Pokémon,False
+276,Taillow,Taillow,List of generation III Pokémon,False
+277,Swellow,Swellow,List of generation III Pokémon,False
+278,Wingull,Wingull,List of generation III Pokémon,False
+279,Pelipper,Pelipper,List of generation III Pokémon,False
+280,Ralts,Ralts,List of generation III Pokémon,False
+281,Kirlia,Kirlia,List of generation III Pokémon,False
+282,Gardevoir,Gardevoir,Gardevoir,True
+283,Surskit,Surskit,List of generation III Pokémon,False
+284,Masquerain,Masquerain,List of generation III Pokémon,False
+285,Shroomish,Shroomish,List of generation III Pokémon,False
+286,Breloom,Breloom,List of generation III Pokémon,False
+287,Slakoth,Slakoth,List of generation III Pokémon,False
+288,Vigoroth,Vigoroth,List of generation III Pokémon,False
+289,Slaking,Slaking (Pokémon),List of generation III Pokémon,False
+290,Nincada,Nincada,List of generation III Pokémon,False
+291,Ninjask,Ninjask,List of generation III Pokémon,False
+292,Shedinja,Shedinja,Shedinja,True
+293,Whismur,Whismur,List of generation III Pokémon,False
+294,Loudred,Loudred,List of generation III Pokémon,False
+295,Exploud,Exploud,List of generation III Pokémon,False
+296,Makuhita,Makuhita,List of generation III Pokémon,False
+297,Hariyama,Hariyama,List of generation III Pokémon,False
+298,Azurill,Azurill,List of generation III Pokémon,False
+299,Nosepass,Nosepass,List of generation III Pokémon,False
+300,Skitty,Skitty,List of generation III Pokémon,False
+301,Delcatty,Delcatty,List of generation III Pokémon,False
+302,Sableye,Sableye,List of generation III Pokémon,False
+303,Mawile,Mawile,Mawile,True
+304,Aron,Aron (Pokémon),List of generation III Pokémon,False
+305,Lairon,Lairon,List of generation III Pokémon,False
+306,Aggron,Aggron,List of generation III Pokémon,False
+307,Meditite,Meditite,List of generation III Pokémon,False
+308,Medicham,Medicham,List of generation III Pokémon,False
+309,Electrike,Electrike,List of generation III Pokémon,False
+310,Manectric,Manectric,List of generation III Pokémon,False
+311,Plusle,Plusle,List of generation III Pokémon,False
+312,Minun,Minun,List of generation III Pokémon,False
+313,Volbeat,Volbeat (Pokémon),List of generation III Pokémon,False
+314,Illumise,Illumise,List of generation III Pokémon,False
+315,Roselia,Roselia (Pokémon),List of generation III Pokémon,False
+316,Gulpin,Gulpin,List of generation III Pokémon,False
+317,Swalot,Swalot,List of generation III Pokémon,False
+318,Carvanha,Carvanha,List of generation III Pokémon,False
+319,Sharpedo,Sharpedo,List of generation III Pokémon,False
+320,Wailmer,Wailmer,List of generation III Pokémon,False
+321,Wailord,Wailord,List of generation III Pokémon,False
+322,Numel,Numel,List of generation III Pokémon,False
+323,Camerupt,Camerupt,List of generation III Pokémon,False
+324,Torkoal,Torkoal,List of generation III Pokémon,False
+325,Spoink,Spoink,List of generation III Pokémon,False
+326,Grumpig,Grumpig,List of generation III Pokémon,False
+327,Spinda,Spinda,List of generation III Pokémon,False
+328,Trapinch,Trapinch,List of generation III Pokémon,False
+329,Vibrava,Vibrava,List of generation III Pokémon,False
+330,Flygon,Flygon,Flygon,True
+331,Cacnea,Cacnea,List of generation III Pokémon,False
+332,Cacturne,Cacturne,List of generation III Pokémon,False
+333,Swablu,Swablu,List of generation III Pokémon,False
+334,Altaria,Altaria (Pokémon),List of generation III Pokémon,False
+335,Zangoose,Zangoose,List of generation III Pokémon,False
+336,Seviper,Seviper,List of generation III Pokémon,False
+337,Lunatone,Lunatone,List of generation III Pokémon,False
+338,Solrock,Solrock,List of generation III Pokémon,False
+339,Barboach,Barboach,List of generation III Pokémon,False
+340,Whiscash,Whiscash,List of generation III Pokémon,False
+341,Corphish,Corphish,List of generation III Pokémon,False
+342,Crawdaunt,Crawdaunt,List of generation III Pokémon,False
+343,Baltoy,Baltoy,List of generation III Pokémon,False
+344,Claydol,Claydol,List of generation III Pokémon,False
+345,Lileep,Lileep,List of generation III Pokémon,False
+346,Cradily,Cradily,List of generation III Pokémon,False
+347,Anorith,Anorith,List of generation III Pokémon,False
+348,Armaldo,Armaldo,List of generation III Pokémon,False
+349,Feebas,Feebas,List of generation III Pokémon,False
+350,Milotic,Milotic,List of generation III Pokémon,False
+351,Castform,Castform,List of generation III Pokémon,False
+352,Kecleon,Kecleon,List of generation III Pokémon,False
+353,Shuppet,Shuppet,List of generation III Pokémon,False
+354,Banette,Banette,List of generation III Pokémon,False
+355,Duskull,Duskull,List of generation III Pokémon,False
+356,Dusclops,Dusclops,List of generation III Pokémon,False
+357,Tropius,Tropius,List of generation III Pokémon,False
+358,Chimecho,Chimecho,List of generation III Pokémon,False
+359,Absol,Absol,List of generation III Pokémon,False
+360,Wynaut,Wynaut,List of generation III Pokémon,False
+361,Snorunt,Snorunt,List of generation III Pokémon,False
+362,Glalie,Glalie,List of generation III Pokémon,False
+363,Spheal,Spheal,List of generation III Pokémon,False
+364,Sealeo,Sealeo,List of generation III Pokémon,False
+365,Walrein,Walrein,List of generation III Pokémon,False
+366,Clamperl,Clamperl,List of generation III Pokémon,False
+367,Huntail,Huntail,List of generation III Pokémon,False
+368,Gorebyss,Gorebyss,List of generation III Pokémon,False
+369,Relicanth,Relicanth,List of generation III Pokémon,False
+370,Luvdisc,Luvdisc,List of generation III Pokémon,False
+371,Bagon,Bagon,List of generation III Pokémon,False
+372,Shelgon,Shelgon,List of generation III Pokémon,False
+373,Salamence,Salamence,List of generation III Pokémon,False
+374,Beldum,Beldum,List of generation III Pokémon,False
+375,Metang,Metang,List of generation III Pokémon,False
+376,Metagross,Metagross,List of generation III Pokémon,False
+377,Regirock,Regirock,Regi (Pokémon),False
+378,Regice,Regice,Regi (Pokémon),False
+379,Registeel,Registeel,Regi (Pokémon),False
+380,Latias,Latias,List of generation III Pokémon,False
+381,Latios,Latios,List of generation III Pokémon,False
+382,Kyogre,Kyogre,List of generation III Pokémon,False
+383,Groudon,Groudon,List of generation III Pokémon,False
+384,Rayquaza,Rayquaza,List of generation III Pokémon,False
+385,Jirachi,Jirachi,List of generation III Pokémon,False
+386,Deoxys,Deoxys,List of generation III Pokémon,False
+387,Turtwig,Turtwig,List of generation IV Pokémon,False
+388,Grotle,Grotle,List of generation IV Pokémon,False
+389,Torterra,Torterra,List of generation IV Pokémon,False
+390,Chimchar,Chimchar,List of generation IV Pokémon,False
+391,Monferno,Monferno,List of generation IV Pokémon,False
+392,Infernape,Infernape,List of generation IV Pokémon,False
+393,Piplup,Piplup,List of generation IV Pokémon,False
+394,Prinplup,Prinplup,List of generation IV Pokémon,False
+395,Empoleon,Empoleon,List of generation IV Pokémon,False
+396,Starly,Starly,List of generation IV Pokémon,False
+397,Staravia,Staravia,List of generation IV Pokémon,False
+398,Staraptor,Staraptor,List of generation IV Pokémon,False
+399,Bidoof,Bidoof,List of generation IV Pokémon,False
+400,Bibarel,Bibarel,List of generation IV Pokémon,False
+401,Kricketot,Kricketot,List of generation IV Pokémon,False
+402,Kricketune,Kricketune,List of generation IV Pokémon,False
+403,Shinx,Shinx,List of generation IV Pokémon,False
+404,Luxio,Luxio (Pokémon),List of generation IV Pokémon,False
+405,Luxray,Luxray,List of generation IV Pokémon,False
+406,Budew,Budew,List of generation IV Pokémon,False
+407,Roserade,Roserade,List of generation IV Pokémon,False
+408,Cranidos,Cranidos,List of generation IV Pokémon,False
+409,Rampardos,Rampardos,List of generation IV Pokémon,False
+410,Shieldon,Shieldon,List of generation IV Pokémon,False
+411,Bastiodon,Bastiodon,List of generation IV Pokémon,False
+412,Burmy,Burmy,List of generation IV Pokémon,False
+413,Wormadam,Wormadam,List of generation IV Pokémon,False
+414,Mothim,Mothim,List of generation IV Pokémon,False
+415,Combee,Combee (Pokémon),List of generation IV Pokémon,False
+416,Vespiquen,Vespiquen,List of generation IV Pokémon,False
+417,Pachirisu,Pachirisu,Pachirisu,True
+418,Buizel,Buizel,List of generation IV Pokémon,False
+419,Floatzel,Floatzel,List of generation IV Pokémon,False
+420,Cherubi,Cherubi,List of generation IV Pokémon,False
+421,Cherrim,Cherrim,List of generation IV Pokémon,False
+422,Shellos,Shellos,List of generation IV Pokémon,False
+423,Gastrodon,Gastrodon,List of generation IV Pokémon,False
+424,Ambipom,Ambipom,List of generation IV Pokémon,False
+425,Drifloon,Drifloon,List of generation IV Pokémon,False
+426,Drifblim,Drifblim,List of generation IV Pokémon,False
+427,Buneary,Buneary,List of generation IV Pokémon,False
+428,Lopunny,Lopunny,List of generation IV Pokémon,False
+429,Mismagius,Mismagius,List of generation IV Pokémon,False
+430,Honchkrow,Honchkrow,List of generation IV Pokémon,False
+431,Glameow,Glameow,List of generation IV Pokémon,False
+432,Purugly,Purugly,List of generation IV Pokémon,False
+433,Chingling,Chingling,List of generation IV Pokémon,False
+434,Stunky,Stunky,List of generation IV Pokémon,False
+435,Skuntank,Skuntank,List of generation IV Pokémon,False
+436,Bronzor,Bronzor,List of generation IV Pokémon,False
+437,Bronzong,Bronzong,List of generation IV Pokémon,False
+438,Bonsly,Bonsly,List of generation IV Pokémon,False
+439,Mime Jr.,Mime Jr.,List of generation IV Pokémon,False
+440,Happiny,Happiny,List of generation IV Pokémon,False
+441,Chatot,Chatot (Pokémon),List of generation IV Pokémon,False
+442,Spiritomb,Spiritomb,List of generation IV Pokémon,False
+443,Gible,Gible,List of generation IV Pokémon,False
+444,Gabite,Gabite,List of generation IV Pokémon,False
+445,Garchomp,Garchomp,Garchomp,True
+446,Munchlax,Munchlax,List of generation IV Pokémon,False
+447,Riolu,Riolu,List of generation IV Pokémon,False
+448,Lucario,Lucario,Lucario,True
+449,Hippopotas,Hippopotas,List of generation IV Pokémon,False
+450,Hippowdon,Hippowdon,List of generation IV Pokémon,False
+451,Skorupi,Skorupi,List of generation IV Pokémon,False
+452,Drapion,Drapion,List of generation IV Pokémon,False
+453,Croagunk,Croagunk,List of generation IV Pokémon,False
+454,Toxicroak,Toxicroak,List of generation IV Pokémon,False
+455,Carnivine,Carnivine,List of generation IV Pokémon,False
+456,Finneon,Finneon,List of generation IV Pokémon,False
+457,Lumineon,Lumineon,List of generation IV Pokémon,False
+458,Mantyke,Mantyke,List of generation IV Pokémon,False
+459,Snover,Snover (Pokémon),List of generation IV Pokémon,False
+460,Abomasnow,Abomasnow,List of generation IV Pokémon,False
+461,Weavile,Weavile,List of generation IV Pokémon,False
+462,Magnezone,Magnezone,List of generation IV Pokémon,False
+463,Lickilicky,Lickilicky,List of generation IV Pokémon,False
+464,Rhyperior,Rhyperior,List of generation IV Pokémon,False
+465,Tangrowth,Tangrowth,List of generation IV Pokémon,False
+466,Electivire,Electivire,List of generation IV Pokémon,False
+467,Magmortar,Magmortar,List of generation IV Pokémon,False
+468,Togekiss,Togekiss,List of generation IV Pokémon,False
+469,Yanmega,Yanmega,List of generation IV Pokémon,False
+470,Leafeon,Leafeon,List of generation IV Pokémon,False
+471,Glaceon,Glaceon,List of generation IV Pokémon,False
+472,Gliscor,Gliscor,List of generation IV Pokémon,False
+473,Mamoswine,Mamoswine,List of generation IV Pokémon,False
+474,Porygon-Z,Porygon-Z,List of generation IV Pokémon,False
+475,Gallade,Gallade,List of generation IV Pokémon,False
+476,Probopass,Probopass,List of generation IV Pokémon,False
+477,Dusknoir,Dusknoir,List of generation IV Pokémon,False
+478,Froslass,Froslass,List of generation IV Pokémon,False
+479,Rotom,Rotom,List of generation IV Pokémon,False
+480,Uxie,Uxie,List of generation IV Pokémon,False
+481,Mesprit,Mesprit,List of generation IV Pokémon,False
+482,Azelf,Azelf,List of generation IV Pokémon,False
+483,Dialga,Dialga,List of generation IV Pokémon,False
+484,Palkia,Palkia,List of generation IV Pokémon,False
+485,Heatran,Heatran,List of generation IV Pokémon,False
+486,Regigigas,Regigigas,Regi (Pokémon),False
+487,Giratina,Giratina,List of generation IV Pokémon,False
+488,Cresselia,Cresselia,List of generation IV Pokémon,False
+489,Phione,Phione,List of generation IV Pokémon,False
+490,Manaphy,Manaphy,List of generation IV Pokémon,False
+491,Darkrai,Darkrai,List of generation IV Pokémon,False
+492,Shaymin,Shaymin,List of generation IV Pokémon,False
+493,Arceus,Arceus,Arceus,True
+494,Victini,Victini,Victini,True
+495,Snivy,Snivy,List of generation V Pokémon,False
+496,Servine,Servine,List of generation V Pokémon,False
+497,Serperior,Serperior,List of generation V Pokémon,False
+498,Tepig,Tepig,List of generation V Pokémon,False
+499,Pignite,Pignite,List of generation V Pokémon,False
+500,Emboar,Emboar,List of generation V Pokémon,False
+501,Oshawott,Oshawott,List of generation V Pokémon,False
+502,Dewott,Dewott,List of generation V Pokémon,False
+503,Samurott,Samurott,List of generation V Pokémon,False
+504,Patrat,Patrat,List of generation V Pokémon,False
+505,Watchog,Watchog,List of generation V Pokémon,False
+506,Lillipup,Lillipup,List of generation V Pokémon,False
+507,Herdier,Herdier,List of generation V Pokémon,False
+508,Stoutland,Stoutland (Pokémon),List of generation V Pokémon,False
+509,Purrloin,Purrloin,List of generation V Pokémon,False
+510,Liepard,Liepard,List of generation V Pokémon,False
+511,Pansage,Pansage,List of generation V Pokémon,False
+512,Simisage,Simisage,List of generation V Pokémon,False
+513,Pansear,Pansear,List of generation V Pokémon,False
+514,Simisear,Simisear,List of generation V Pokémon,False
+515,Panpour,Panpour,List of generation V Pokémon,False
+516,Simipour,Simipour,List of generation V Pokémon,False
+517,Munna,Munna (Pokémon),List of generation V Pokémon,False
+518,Musharna,Musharna,List of generation V Pokémon,False
+519,Pidove,Pidove,List of generation V Pokémon,False
+520,Tranquill,Tranquill,List of generation V Pokémon,False
+521,Unfezant,Unfezant,List of generation V Pokémon,False
+522,Blitzle,Blitzle,List of generation V Pokémon,False
+523,Zebstrika,Zebstrika,List of generation V Pokémon,False
+524,Roggenrola,Roggenrola,List of generation V Pokémon,False
+525,Boldore,Boldore,List of generation V Pokémon,False
+526,Gigalith,Gigalith,List of generation V Pokémon,False
+527,Woobat,Woobat,List of generation V Pokémon,False
+528,Swoobat,Swoobat,List of generation V Pokémon,False
+529,Drilbur,Drilbur,List of generation V Pokémon,False
+530,Excadrill,Excadrill,List of generation V Pokémon,False
+531,Audino,Audino,List of generation V Pokémon,False
+532,Timburr,Timburr,List of generation V Pokémon,False
+533,Gurdurr,Gurdurr,List of generation V Pokémon,False
+534,Conkeldurr,Conkeldurr,List of generation V Pokémon,False
+535,Tympole,Tympole,List of generation V Pokémon,False
+536,Palpitoad,Palpitoad,List of generation V Pokémon,False
+537,Seismitoad,Seismitoad,List of generation V Pokémon,False
+538,Throh,Throh,List of generation V Pokémon,False
+539,Sawk,Sawk,List of generation V Pokémon,False
+540,Sewaddle,Sewaddle,List of generation V Pokémon,False
+541,Swadloon,Swadloon,List of generation V Pokémon,False
+542,Leavanny,Leavanny,List of generation V Pokémon,False
+543,Venipede,Venipede,List of generation V Pokémon,False
+544,Whirlipede,Whirlipede,List of generation V Pokémon,False
+545,Scolipede,Scolipede,List of generation V Pokémon,False
+546,Cottonee,Cottonee,List of generation V Pokémon,False
+547,Whimsicott,Whimsicott,List of generation V Pokémon,False
+548,Petilil,Petilil,List of generation V Pokémon,False
+549,Lilligant,Lilligant,List of generation V Pokémon,False
+550,Basculin,Basculin,List of generation V Pokémon,False
+551,Sandile,Sandile (Pokémon),List of generation V Pokémon,False
+552,Krokorok,Krokorok,List of generation V Pokémon,False
+553,Krookodile,Krookodile,List of generation V Pokémon,False
+554,Darumaka,Darumaka,List of generation V Pokémon,False
+555,Darmanitan,Darmanitan,List of generation V Pokémon,False
+556,Maractus,Maractus,List of generation V Pokémon,False
+557,Dwebble,Dwebble,List of generation V Pokémon,False
+558,Crustle,Crustle,List of generation V Pokémon,False
+559,Scraggy,Scraggy,List of generation V Pokémon,False
+560,Scrafty,Scrafty,List of generation V Pokémon,False
+561,Sigilyph,Sigilyph,List of generation V Pokémon,False
+562,Yamask,Yamask,List of generation V Pokémon,False
+563,Cofagrigus,Cofagrigus,List of generation V Pokémon,False
+564,Tirtouga,Tirtouga,List of generation V Pokémon,False
+565,Carracosta,Carracosta,List of generation V Pokémon,False
+566,Archen,Archen,List of generation V Pokémon,False
+567,Archeops,Archeops (Pokémon),List of generation V Pokémon,False
+568,Trubbish,Trubbish,List of generation V Pokémon,False
+569,Garbodor,Garbodor,List of generation V Pokémon,False
+570,Zorua,Zorua,List of generation V Pokémon,False
+571,Zoroark,Zoroark,Zoroark,True
+572,Minccino,Minccino,List of generation V Pokémon,False
+573,Cinccino,Cinccino,List of generation V Pokémon,False
+574,Gothita,Gothita,List of generation V Pokémon,False
+575,Gothorita,Gothorita,List of generation V Pokémon,False
+576,Gothitelle,Gothitelle,List of generation V Pokémon,False
+577,Solosis,Solosis,List of generation V Pokémon,False
+578,Duosion,Duosion,List of generation V Pokémon,False
+579,Reuniclus,Reuniclus,List of generation V Pokémon,False
+580,Ducklett,Ducklett,List of generation V Pokémon,False
+581,Swanna,Swanna,List of generation V Pokémon,False
+582,Vanillite,Vanillite,List of generation V Pokémon,False
+583,Vanillish,Vanillish,List of generation V Pokémon,False
+584,Vanilluxe,Vanilluxe,List of generation V Pokémon,False
+585,Deerling,Deerling,List of generation V Pokémon,False
+586,Sawsbuck,Sawsbuck,List of generation V Pokémon,False
+587,Emolga,Emolga,List of generation V Pokémon,False
+588,Karrablast,Karrablast,List of generation V Pokémon,False
+589,Escavalier,Escavalier,List of generation V Pokémon,False
+590,Foongus,Foongus,List of generation V Pokémon,False
+591,Amoonguss,Amoonguss,List of generation V Pokémon,False
+592,Frillish,Frillish,List of generation V Pokémon,False
+593,Jellicent,Jellicent,List of generation V Pokémon,False
+594,Alomomola,Alomomola,List of generation V Pokémon,False
+595,Joltik,Joltik,List of generation V Pokémon,False
+596,Galvantula,Galvantula,List of generation V Pokémon,False
+597,Ferroseed,Ferroseed,List of generation V Pokémon,False
+598,Ferrothorn,Ferrothorn,List of generation V Pokémon,False
+599,Klink,Klink (Pokémon),List of generation V Pokémon,False
+600,Klang,Klang (Pokémon),List of generation V Pokémon,False
+601,Klinklang,Klinklang,List of generation V Pokémon,False
+602,Tynamo,Tynamo,List of generation V Pokémon,False
+603,Eelektrik,Eelektrik,List of generation V Pokémon,False
+604,Eelektross,Eelektross,List of generation V Pokémon,False
+605,Elgyem,Elgyem,List of generation V Pokémon,False
+606,Beheeyem,Beheeyem,List of generation V Pokémon,False
+607,Litwick,Litwick,List of generation V Pokémon,False
+608,Lampent,Lampent,List of generation V Pokémon,False
+609,Chandelure,Chandelure,Chandelure,True
+610,Axew,Axew,List of generation V Pokémon,False
+611,Fraxure,Fraxure,List of generation V Pokémon,False
+612,Haxorus,Haxorus,List of generation V Pokémon,False
+613,Cubchoo,Cubchoo,List of generation V Pokémon,False
+614,Beartic,Beartic,List of generation V Pokémon,False
+615,Cryogonal,Cryogonal,List of generation V Pokémon,False
+616,Shelmet,Shelmet,List of generation V Pokémon,False
+617,Accelgor,Accelgor,List of generation V Pokémon,False
+618,Stunfisk,Stunfisk,List of generation V Pokémon,False
+619,Mienfoo,Mienfoo,List of generation V Pokémon,False
+620,Mienshao,Mienshao,List of generation V Pokémon,False
+621,Druddigon,Druddigon,List of generation V Pokémon,False
+622,Golett,Golett,List of generation V Pokémon,False
+623,Golurk,Golurk,List of generation V Pokémon,False
+624,Pawniard,Pawniard,List of generation V Pokémon,False
+625,Bisharp,Bisharp,List of generation V Pokémon,False
+626,Bouffalant,Bouffalant,List of generation V Pokémon,False
+627,Rufflet,Rufflet,List of generation V Pokémon,False
+628,Braviary,Braviary,List of generation V Pokémon,False
+629,Vullaby,Vullaby,List of generation V Pokémon,False
+630,Mandibuzz,Mandibuzz,List of generation V Pokémon,False
+631,Heatmor,Heatmor,List of generation V Pokémon,False
+632,Durant,Durant (Pokémon),List of generation V Pokémon,False
+633,Deino,Deino (Pokémon),List of generation V Pokémon,False
+634,Zweilous,Zweilous,List of generation V Pokémon,False
+635,Hydreigon,Hydreigon,List of generation V Pokémon,False
+636,Larvesta,Larvesta,List of generation V Pokémon,False
+637,Volcarona,Volcarona,List of generation V Pokémon,False
+638,Cobalion,Cobalion,List of generation V Pokémon,False
+639,Terrakion,Terrakion,List of generation V Pokémon,False
+640,Virizion,Virizion,List of generation V Pokémon,False
+641,Tornadus,Tornadus,List of generation V Pokémon,False
+642,Thundurus,Thundurus,List of generation V Pokémon,False
+643,Reshiram,Reshiram,List of generation V Pokémon,False
+644,Zekrom,Zekrom,List of generation V Pokémon,False
+645,Landorus,Landorus,List of generation V Pokémon,False
+646,Kyurem,Kyurem,List of generation V Pokémon,False
+647,Keldeo,Keldeo,List of generation V Pokémon,False
+648,Meloetta,Meloetta,List of generation V Pokémon,False
+649,Genesect,Genesect,List of generation V Pokémon,False
+650,Chespin,Chespin,List of generation VI Pokémon,False
+651,Quilladin,Quilladin,List of generation VI Pokémon,False
+652,Chesnaught,Chesnaught,List of generation VI Pokémon,False
+653,Fennekin,Fennekin,List of generation VI Pokémon,False
+654,Braixen,Braixen,List of generation VI Pokémon,False
+655,Delphox,Delphox,List of generation VI Pokémon,False
+656,Froakie,Froakie,List of generation VI Pokémon,False
+657,Frogadier,Frogadier,List of generation VI Pokémon,False
+658,Greninja,Greninja,List of generation VI Pokémon,False
+659,Bunnelby,Bunnelby,List of generation VI Pokémon,False
+660,Diggersby,Diggersby,List of generation VI Pokémon,False
+661,Fletchling,Fletchling,List of generation VI Pokémon,False
+662,Fletchinder,Fletchinder,List of generation VI Pokémon,False
+663,Talonflame,Talonflame,Talonflame,True
+664,Scatterbug,Scatterbug,List of generation VI Pokémon,False
+665,Spewpa,Spewpa,List of generation VI Pokémon,False
+666,Vivillon,Vivillon,List of generation VI Pokémon,False
+667,Litleo,Litleo,List of generation VI Pokémon,False
+668,Pyroar,Pyroar,List of generation VI Pokémon,False
+669,Flabébé,Flabébé,List of generation VI Pokémon,False
+670,Floette,Floette,List of generation VI Pokémon,False
+671,Florges,Florges,List of generation VI Pokémon,False
+672,Skiddo,Skiddo,List of generation VI Pokémon,False
+673,Gogoat,Gogoat,List of generation VI Pokémon,False
+674,Pancham,Pancham (Pokémon),List of generation VI Pokémon,False
+675,Pangoro,Pangoro,List of generation VI Pokémon,False
+676,Furfrou,Furfrou,List of generation VI Pokémon,False
+677,Espurr,Espurr,List of generation VI Pokémon,False
+678,Meowstic,Meowstic,List of generation VI Pokémon,False
+679,Honedge,Honedge,List of generation VI Pokémon,False
+680,Doublade,Doublade,List of generation VI Pokémon,False
+681,Aegislash,Aegislash,List of generation VI Pokémon,False
+682,Spritzee,Spritzee,List of generation VI Pokémon,False
+683,Aromatisse,Aromatisse,List of generation VI Pokémon,False
+684,Swirlix,Swirlix,List of generation VI Pokémon,False
+685,Slurpuff,Slurpuff,List of generation VI Pokémon,False
+686,Inkay,Inkay,List of generation VI Pokémon,False
+687,Malamar,Malamar,Malamar,True
+688,Binacle,Binacle,List of generation VI Pokémon,False
+689,Barbaracle,Barbaracle,List of generation VI Pokémon,False
+690,Skrelp,Skrelp,List of generation VI Pokémon,False
+691,Dragalge,Dragalge,List of generation VI Pokémon,False
+692,Clauncher,Clauncher,List of generation VI Pokémon,False
+693,Clawitzer,Clawitzer,List of generation VI Pokémon,False
+694,Helioptile,Helioptile,List of generation VI Pokémon,False
+695,Heliolisk,Heliolisk,List of generation VI Pokémon,False
+696,Tyrunt,Tyrunt,List of generation VI Pokémon,False
+697,Tyrantrum,Tyrantrum,List of generation VI Pokémon,False
+698,Amaura,Amaura (Pokémon),List of generation VI Pokémon,False
+699,Aurorus,Aurorus,List of generation VI Pokémon,False
+700,Sylveon,Sylveon,List of generation VI Pokémon,False
+701,Hawlucha,Hawlucha,List of generation VI Pokémon,False
+702,Dedenne,Dedenne,List of generation VI Pokémon,False
+703,Carbink,Carbink,List of generation VI Pokémon,False
+704,Goomy,Goomy,List of generation VI Pokémon,False
+705,Sliggoo,Sliggoo,List of generation VI Pokémon,False
+706,Goodra,Goodra,List of generation VI Pokémon,False
+707,Klefki,Klefki,Klefki,True
+708,Phantump,Phantump,List of generation VI Pokémon,False
+709,Trevenant,Trevenant,List of generation VI Pokémon,False
+710,Pumpkaboo,Pumpkaboo,List of generation VI Pokémon,False
+711,Gourgeist,Gourgeist,List of generation VI Pokémon,False
+712,Bergmite,Bergmite,List of generation VI Pokémon,False
+713,Avalugg,Avalugg,List of generation VI Pokémon,False
+714,Noibat,Noibat,List of generation VI Pokémon,False
+715,Noivern,Noivern,List of generation VI Pokémon,False
+716,Xerneas,Xerneas,List of generation VI Pokémon,False
+717,Yveltal,Yveltal,List of generation VI Pokémon,False
+718,Zygarde,Zygarde,List of generation VI Pokémon,False
+719,Diancie,Diancie,List of generation VI Pokémon,False
+720,Hoopa,Hoopa (Pokémon),List of generation VI Pokémon,False
+721,Volcanion,Volcanion,List of generation VI Pokémon,False
+722,Rowlet,Rowlet,List of generation VII Pokémon,False
+723,Dartrix,Dartrix,List of generation VII Pokémon,False
+724,Decidueye,Decidueye,List of generation VII Pokémon,False
+725,Litten,Litten (Pokémon),List of generation VII Pokémon,False
+726,Torracat,Torracat,List of generation VII Pokémon,False
+727,Incineroar,Incineroar,List of generation VII Pokémon,False
+728,Popplio,Popplio,"Popplio, Brionne, and Primarina",False
+729,Brionne,Brionne (Pokémon),"Popplio, Brionne, and Primarina",False
+730,Primarina,Primarina,"Popplio, Brionne, and Primarina",False
+731,Pikipek,Pikipek,List of generation VII Pokémon,False
+732,Trumbeak,Trumbeak,List of generation VII Pokémon,False
+733,Toucannon,Toucannon,List of generation VII Pokémon,False
+734,Yungoos,Yungoos,List of generation VII Pokémon,False
+735,Gumshoos,Gumshoos,List of generation VII Pokémon,False
+736,Grubbin,Grubbin,List of generation VII Pokémon,False
+737,Charjabug,Charjabug,List of generation VII Pokémon,False
+738,Vikavolt,Vikavolt,List of generation VII Pokémon,False
+739,Crabrawler,Crabrawler,List of generation VII Pokémon,False
+740,Crabominable,Crabominable,List of generation VII Pokémon,False
+741,Oricorio,Oricorio,List of generation VII Pokémon,False
+742,Cutiefly,Cutiefly,List of generation VII Pokémon,False
+743,Ribombee,Ribombee,List of generation VII Pokémon,False
+744,Rockruff,Rockruff,List of generation VII Pokémon,False
+745,Lycanroc,Lycanroc,List of generation VII Pokémon,False
+746,Wishiwashi,Wishiwashi,List of generation VII Pokémon,False
+747,Mareanie,Mareanie,List of generation VII Pokémon,False
+748,Toxapex,Toxapex,List of generation VII Pokémon,False
+749,Mudbray,Mudbray,List of generation VII Pokémon,False
+750,Mudsdale,Mudsdale,List of generation VII Pokémon,False
+751,Dewpider,Dewpider,List of generation VII Pokémon,False
+752,Araquanid,Araquanid,List of generation VII Pokémon,False
+753,Fomantis,Fomantis,List of generation VII Pokémon,False
+754,Lurantis,Lurantis,List of generation VII Pokémon,False
+755,Morelull,Morelull,List of generation VII Pokémon,False
+756,Shiinotic,Shiinotic,List of generation VII Pokémon,False
+757,Salandit,Salandit,List of generation VII Pokémon,False
+758,Salazzle,Salazzle,List of generation VII Pokémon,False
+759,Stufful,Stufful,List of generation VII Pokémon,False
+760,Bewear,Bewear,List of generation VII Pokémon,False
+761,Bounsweet,Bounsweet,List of generation VII Pokémon,False
+762,Steenee,Steenee,List of generation VII Pokémon,False
+763,Tsareena,Tsareena,List of generation VII Pokémon,False
+764,Comfey,Comfey,List of generation VII Pokémon,False
+765,Oranguru,Oranguru,List of generation VII Pokémon,False
+766,Passimian,Passimian,List of generation VII Pokémon,False
+767,Wimpod,Wimpod,List of generation VII Pokémon,False
+768,Golisopod,Golisopod,List of generation VII Pokémon,False
+769,Sandygast,Sandygast,List of generation VII Pokémon,False
+770,Palossand,Palossand,List of generation VII Pokémon,False
+771,Pyukumuku,Pyukumuku,List of generation VII Pokémon,False
+772,Type: Null,Type: Null,List of generation VII Pokémon,False
+773,Silvally,Silvally,List of generation VII Pokémon,False
+774,Minior,Minior,List of generation VII Pokémon,False
+775,Komala,Komala (Pokémon),List of generation VII Pokémon,False
+776,Turtonator,Turtonator,List of generation VII Pokémon,False
+777,Togedemaru,Togedemaru,List of generation VII Pokémon,False
+778,Mimikyu,Mimikyu,Mimikyu,True
+779,Bruxish,Bruxish,List of generation VII Pokémon,False
+780,Drampa,Drampa,List of generation VII Pokémon,False
+781,Dhelmise,Dhelmise,List of generation VII Pokémon,False
+782,Jangmo-o,Jangmo-o,List of generation VII Pokémon,False
+783,Hakamo-o,Hakamo-o,List of generation VII Pokémon,False
+784,Kommo-o,Kommo-o,List of generation VII Pokémon,False
+785,Tapu Koko,Tapu Koko,List of generation VII Pokémon,False
+786,Tapu Lele,Tapu Lele,List of generation VII Pokémon,False
+787,Tapu Bulu,Tapu Bulu,List of generation VII Pokémon,False
+788,Tapu Fini,Tapu Fini,List of generation VII Pokémon,False
+789,Cosmog,Cosmog,List of generation VII Pokémon,False
+790,Cosmoem,Cosmoem,List of generation VII Pokémon,False
+791,Solgaleo,Solgaleo,List of generation VII Pokémon,False
+792,Lunala,Lunala,List of generation VII Pokémon,False
+793,Nihilego,Nihilego,List of generation VII Pokémon,False
+794,Buzzwole,Buzzwole,List of generation VII Pokémon,False
+795,Pheromosa,Pheromosa,List of generation VII Pokémon,False
+796,Xurkitree,Xurkitree,List of generation VII Pokémon,False
+797,Celesteela,Celesteela,List of generation VII Pokémon,False
+798,Kartana,Kartana,List of generation VII Pokémon,False
+799,Guzzlord,Guzzlord,List of generation VII Pokémon,False
+800,Necrozma,Necrozma,List of generation VII Pokémon,False
+801,Magearna,Magearna,List of generation VII Pokémon,False
+802,Marshadow,Marshadow,List of generation VII Pokémon,False
+803,Poipole,Poipole,List of generation VII Pokémon,False
+804,Naganadel,Naganadel,List of generation VII Pokémon,False
+805,Stakataka,Stakataka,List of generation VII Pokémon,False
+806,Blacephalon,Blacephalon,List of generation VII Pokémon,False
+807,Zeraora,Zeraora,List of generation VII Pokémon,False
+808,Meltan,Meltan,Meltan,True
+809,Melmetal,Melmetal,List of generation VII Pokémon,False
+810,Grookey,Grookey,List of generation VIII Pokémon,False
+811,Thwackey,Thwackey,List of generation VIII Pokémon,False
+812,Rillaboom,Rillaboom,List of generation VIII Pokémon,False
+813,Scorbunny,Scorbunny,Scorbunny,True
+814,Raboot,Raboot,List of generation VIII Pokémon,False
+815,Cinderace,Cinderace,List of generation VIII Pokémon,False
+816,Sobble,Sobble,Sobble,True
+817,Drizzile,Drizzile,List of generation VIII Pokémon,False
+818,Inteleon,Inteleon,List of generation VIII Pokémon,False
+819,Skwovet,Skwovet,List of generation VIII Pokémon,False
+820,Greedent,Greedent,List of generation VIII Pokémon,False
+821,Rookidee,Rookidee,List of generation VIII Pokémon,False
+822,Corvisquire,Corvisquire,List of generation VIII Pokémon,False
+823,Corviknight,Corviknight,List of generation VIII Pokémon,False
+824,Blipbug,Blipbug,List of generation VIII Pokémon,False
+825,Dottler,Dottler,List of generation VIII Pokémon,False
+826,Orbeetle,Orbeetle,List of generation VIII Pokémon,False
+827,Nickit,Nickit,List of generation VIII Pokémon,False
+828,Thievul,Thievul,List of generation VIII Pokémon,False
+829,Gossifleur,Gossifleur,List of generation VIII Pokémon,False
+830,Eldegoss,Eldegoss,List of generation VIII Pokémon,False
+831,Wooloo,Wooloo,Wooloo,True
+832,Dubwool,Dubwool,List of generation VIII Pokémon,False
+833,Chewtle,Chewtle,List of generation VIII Pokémon,False
+834,Drednaw,Drednaw,List of generation VIII Pokémon,False
+835,Yamper,Yamper,List of generation VIII Pokémon,False
+836,Boltund,Boltund,List of generation VIII Pokémon,False
+837,Rolycoly,Rolycoly,List of generation VIII Pokémon,False
+838,Carkol,Carkol,List of generation VIII Pokémon,False
+839,Coalossal,Coalossal,List of generation VIII Pokémon,False
+840,Applin,Applin (Pokémon),List of generation VIII Pokémon,False
+841,Flapple,Flapple,List of generation VIII Pokémon,False
+842,Appletun,Appletun,List of generation VIII Pokémon,False
+843,Silicobra,Silicobra,List of generation VIII Pokémon,False
+844,Sandaconda,Sandaconda,List of generation VIII Pokémon,False
+845,Cramorant,Cramorant,List of generation VIII Pokémon,False
+846,Arrokuda,Arrokuda,List of generation VIII Pokémon,False
+847,Barraskewda,Barraskewda,List of generation VIII Pokémon,False
+848,Toxel,Toxel,List of generation VIII Pokémon,False
+849,Toxtricity,Toxtricity,List of generation VIII Pokémon,False
+850,Sizzlipede,Sizzlipede,List of generation VIII Pokémon,False
+851,Centiskorch,Centiskorch,List of generation VIII Pokémon,False
+852,Clobbopus,Clobbopus,List of generation VIII Pokémon,False
+853,Grapploct,Grapploct,List of generation VIII Pokémon,False
+854,Sinistea,Sinistea,List of generation VIII Pokémon,False
+855,Polteageist,Polteageist,List of generation VIII Pokémon,False
+856,Hatenna,Hatenna,List of generation VIII Pokémon,False
+857,Hattrem,Hattrem,List of generation VIII Pokémon,False
+858,Hatterene,Hatterene,List of generation VIII Pokémon,False
+859,Impidimp,Impidimp,List of generation VIII Pokémon,False
+860,Morgrem,Morgrem,List of generation VIII Pokémon,False
+861,Grimmsnarl,Grimmsnarl,List of generation VIII Pokémon,False
+862,Obstagoon,Obstagoon,List of generation VIII Pokémon,False
+863,Perrserker,Perrserker,List of generation VIII Pokémon,False
+864,Cursola,Cursola,List of generation VIII Pokémon,False
+865,Sirfetch'd,Sirfetch'd,List of generation VIII Pokémon,False
+866,Mr. Rime,Mr. Rime,List of generation VIII Pokémon,False
+867,Runerigus,Runerigus,List of generation VIII Pokémon,False
+868,Milcery,Milcery,List of generation VIII Pokémon,False
+869,Alcremie,Alcremie,List of generation VIII Pokémon,False
+870,Falinks,Falinks,List of generation VIII Pokémon,False
+871,Pincurchin,Pincurchin,List of generation VIII Pokémon,False
+872,Snom,Snom (Pokémon),List of generation VIII Pokémon,False
+873,Frosmoth,Frosmoth,List of generation VIII Pokémon,False
+874,Stonjourner,Stonjourner,List of generation VIII Pokémon,False
+875,Eiscue,Eiscue,List of generation VIII Pokémon,False
+876,Indeedee,Indeedee,List of generation VIII Pokémon,False
+877,Morpeko,Morpeko,List of generation VIII Pokémon,False
+878,Cufant,Cufant,List of generation VIII Pokémon,False
+879,Copperajah,Copperajah,List of generation VIII Pokémon,False
+880,Dracozolt,Dracozolt,"Dracozolt, Arctozolt, Dracovish, and Arctovish",False
+881,Arctozolt,Arctozolt,"Dracozolt, Arctozolt, Dracovish, and Arctovish",False
+882,Dracovish,Dracovish,"Dracozolt, Arctozolt, Dracovish, and Arctovish",False
+883,Arctovish,Arctovish,"Dracozolt, Arctozolt, Dracovish, and Arctovish",False
+884,Duraludon,Duraludon,List of generation VIII Pokémon,False
+885,Dreepy,Dreepy,List of generation VIII Pokémon,False
+886,Drakloak,Drakloak,List of generation VIII Pokémon,False
+887,Dragapult,Dragapult,List of generation VIII Pokémon,False
+888,Zacian,Zacian,List of generation VIII Pokémon,False
+889,Zamazenta,Zamazenta,List of generation VIII Pokémon,False
+890,Eternatus,Eternatus,List of generation VIII Pokémon,False
+891,Kubfu,Kubfu,List of generation VIII Pokémon,False
+892,Urshifu,Urshifu,List of generation VIII Pokémon,False
+893,Zarude,Zarude,List of generation VIII Pokémon,False
+894,Regieleki,Regieleki,Regi (Pokémon),False
+895,Regidrago,Regidrago,Regi (Pokémon),False
+896,Glastrier,Glastrier,List of generation VIII Pokémon,False
+897,Spectrier,Spectrier,List of generation VIII Pokémon,False
+898,Calyrex,Calyrex,List of generation VIII Pokémon,False
+899,Wyrdeer,Wyrdeer,List of generation VIII Pokémon,False
+900,Kleavor,Kleavor,Kleavor,True
+901,Ursaluna,Ursaluna,List of generation VIII Pokémon,False
+902,Basculegion,Basculegion,List of generation VIII Pokémon,False
+903,Sneasler,Sneasler,List of generation VIII Pokémon,False
+904,Overqwil,Overqwil,List of generation VIII Pokémon,False
+905,Enamorus,Enamorus,List of generation VIII Pokémon,False
+906,Sprigatito,Sprigatito,"Sprigatito, Floragato, and Meowscarada",False
+907,Floragato,Floragato,"Sprigatito, Floragato, and Meowscarada",False
+908,Meowscarada,Meowscarada,"Sprigatito, Floragato, and Meowscarada",False
+909,Fuecoco,Fuecoco,Fuecoco,True
+910,Crocalor,Crocalor,List of generation IX Pokémon,False
+911,Skeledirge,Skeledirge,List of generation IX Pokémon,False
+912,Quaxly,Quaxly,List of generation IX Pokémon,False
+913,Quaxwell,Quaxwell,List of generation IX Pokémon,False
+914,Quaquaval,Quaquaval,List of generation IX Pokémon,False
+915,Lechonk,Lechonk,List of generation IX Pokémon,False
+916,Oinkologne,Oinkologne,List of generation IX Pokémon,False
+917,Tarountula,Tarountula,List of generation IX Pokémon,False
+918,Spidops,Spidops,List of generation IX Pokémon,False
+919,Nymble,Nymble (Pokémon),List of generation IX Pokémon,False
+920,Lokix,Lokix,List of generation IX Pokémon,False
+921,Pawmi,Pawmi,List of generation IX Pokémon,False
+922,Pawmo,Pawmo,List of generation IX Pokémon,False
+923,Pawmot,Pawmot,List of generation IX Pokémon,False
+924,Tandemaus,Tandemaus,List of generation IX Pokémon,False
+925,Maushold,Maushold,List of generation IX Pokémon,False
+926,Fidough,Fidough,List of generation IX Pokémon,False
+927,Dachsbun,Dachsbun,List of generation IX Pokémon,False
+928,Smoliv,Smoliv,List of generation IX Pokémon,False
+929,Dolliv,Dolliv,List of generation IX Pokémon,False
+930,Arboliva,Arboliva,List of generation IX Pokémon,False
+931,Squawkabilly,Squawkabilly,List of generation IX Pokémon,False
+932,Nacli,Nacli,List of generation IX Pokémon,False
+933,Naclstack,Naclstack,List of generation IX Pokémon,False
+934,Garganacl,Garganacl,List of generation IX Pokémon,False
+935,Charcadet,Charcadet,List of generation IX Pokémon,False
+936,Armarouge,Armarouge,List of generation IX Pokémon,False
+937,Ceruledge,Ceruledge,List of generation IX Pokémon,False
+938,Tadbulb,Tadbulb,List of generation IX Pokémon,False
+939,Bellibolt,Bellibolt,List of generation IX Pokémon,False
+940,Wattrel,Wattrel,List of generation IX Pokémon,False
+941,Kilowattrel,Kilowattrel,List of generation IX Pokémon,False
+942,Maschiff,Maschiff,List of generation IX Pokémon,False
+943,Mabosstiff,Mabosstiff,List of generation IX Pokémon,False
+944,Shroodle,Shroodle,List of generation IX Pokémon,False
+945,Grafaiai,Grafaiai,List of generation IX Pokémon,False
+946,Bramblin,Bramblin,List of generation IX Pokémon,False
+947,Brambleghast,Brambleghast,List of generation IX Pokémon,False
+948,Toedscool,Toedscool,List of generation IX Pokémon,False
+949,Toedscruel,Toedscruel,List of generation IX Pokémon,False
+950,Klawf,Klawf,List of generation IX Pokémon,False
+951,Capsakid,Capsakid,List of generation IX Pokémon,False
+952,Scovillain,Scovillain,List of generation IX Pokémon,False
+953,Rellor,Rellor,List of generation IX Pokémon,False
+954,Rabsca,Rabsca,List of generation IX Pokémon,False
+955,Flittle,Flittle,List of generation IX Pokémon,False
+956,Espathra,Espathra,List of generation IX Pokémon,False
+957,Tinkatink,Tinkatink,List of generation IX Pokémon,False
+958,Tinkatuff,Tinkatuff,List of generation IX Pokémon,False
+959,Tinkaton,Tinkaton,Tinkaton,True
+960,Wiglett,Wiglett,List of generation IX Pokémon,False
+961,Wugtrio,Wugtrio,List of generation IX Pokémon,False
+962,Bombirdier,Bombirdier,List of generation IX Pokémon,False
+963,Finizen,Finizen,List of generation IX Pokémon,False
+964,Palafin,Palafin,List of generation IX Pokémon,False
+965,Varoom,Varoom (Pokémon),List of generation IX Pokémon,False
+966,Revavroom,Revavroom,List of generation IX Pokémon,False
+967,Cyclizar,Cyclizar,List of generation IX Pokémon,False
+968,Orthworm,Orthworm,List of generation IX Pokémon,False
+969,Glimmet,Glimmet,List of generation IX Pokémon,False
+970,Glimmora,Glimmora,List of generation IX Pokémon,False
+971,Greavard,Greavard,List of generation IX Pokémon,False
+972,Houndstone,Houndstone (Pokémon),List of generation IX Pokémon,False
+973,Flamigo,Flamigo,List of generation IX Pokémon,False
+974,Cetoddle,Cetoddle,List of generation IX Pokémon,False
+975,Cetitan,Cetitan,List of generation IX Pokémon,False
+976,Veluza,Veluza,List of generation IX Pokémon,False
+977,Dondozo,Dondozo,List of generation IX Pokémon,False
+978,Tatsugiri,Tatsugiri,List of generation IX Pokémon,False
+979,Annihilape,Annihilape,List of generation IX Pokémon,False
+980,Clodsire,Clodsire,List of generation IX Pokémon,False
+981,Farigiraf,Farigiraf,List of generation IX Pokémon,False
+982,Dudunsparce,Dudunsparce,List of generation IX Pokémon,False
+983,Kingambit,Kingambit,List of generation IX Pokémon,False
+984,Great Tusk,Great Tusk,List of generation IX Pokémon,False
+985,Scream Tail,Scream Tail,Jigglypuff,False
+986,Brute Bonnet,Brute Bonnet,List of generation IX Pokémon,False
+987,Flutter Mane,Flutter Mane,List of generation IX Pokémon,False
+988,Slither Wing,Slither Wing,List of generation IX Pokémon,False
+989,Sandy Shocks,Sandy Shocks,List of generation IX Pokémon,False
+990,Iron Treads,Iron Treads,List of generation IX Pokémon,False
+991,Iron Bundle,Iron Bundle,List of generation IX Pokémon,False
+992,Iron Hands,Iron Hands (Pokémon),List of generation IX Pokémon,False
+993,Iron Jugulis,Iron Jugulis,List of generation IX Pokémon,False
+994,Iron Moth,Iron Moth,List of generation IX Pokémon,False
+995,Iron Thorns,Iron Thorns,List of generation IX Pokémon,False
+996,Frigibax,Frigibax,List of generation IX Pokémon,False
+997,Arctibax,Arctibax,List of generation IX Pokémon,False
+998,Baxcalibur,Baxcalibur,List of generation IX Pokémon,False
+999,Gimmighoul,Gimmighoul,List of generation IX Pokémon,False
+1000,Gholdengo,Gholdengo,Gholdengo,True
+1001,Wo-Chien,Wo-Chien,List of generation IX Pokémon,False
+1002,Chien-Pao,Chien-Pao,List of generation IX Pokémon,False
+1003,Ting-Lu,Ting-Lu,List of generation IX Pokémon,False
+1004,Chi-Yu,Chi-Yu,List of generation IX Pokémon,False
+1005,Roaring Moon,Roaring Moon,List of generation IX Pokémon,False
+1006,Iron Valiant,Iron Valiant,List of generation IX Pokémon,False
+1007,Koraidon,Koraidon,List of generation IX Pokémon,False
+1008,Miraidon,Miraidon,List of generation IX Pokémon,False
+1009,Walking Wake,Walking Wake,List of generation IX Pokémon,False
+1010,Iron Leaves,Iron Leaves,List of generation IX Pokémon,False
+1011,Dipplin,Dipplin,List of generation IX Pokémon,False
+1012,Poltchageist,Poltchageist,List of generation IX Pokémon,False
+1013,Sinistcha,Sinistcha,List of generation IX Pokémon,False
+1014,Okidogi,Okidogi,List of generation IX Pokémon,False
+1015,Munkidori,Munkidori,List of generation IX Pokémon,False
+1016,Fezandipiti,Fezandipiti,List of generation IX Pokémon,False
+1017,Ogerpon,Ogerpon,List of generation IX Pokémon,False
+1018,Archaludon,Archaludon,List of generation IX Pokémon,False
+1019,Hydrapple,Hydrapple,List of generation IX Pokémon,False
+1020,Gouging Fire,Gouging Fire,List of generation IX Pokémon,False
+1021,Raging Bolt,Raging Bolt,List of generation IX Pokémon,False
+1022,Iron Boulder,Iron Boulder,List of generation IX Pokémon,False
+1023,Iron Crown,Iron Crown (Pokémon),List of generation IX Pokémon,False
+1024,Terapagos,Terapagos,List of generation IX Pokémon,False
+1025,Pecharunt,Pecharunt,List of generation IX Pokémon,False

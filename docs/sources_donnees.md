@@ -19,7 +19,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/build_annonces.py               # événements relevés à la main (versionnés)
 ```
 
-Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 pour les vues Wikipedia). Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger (Johto Times, Pokémon of the Year 2020, starters) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
+Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 pour les vues Wikipedia). Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger à l'identique (Johto Times, Pokémon of the Year 2020, starters, annonces, vues Wikipedia) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
 
 ---
 
@@ -185,6 +185,7 @@ Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 
 - **Contenu** : 1 025 Pokémon, 3 056 114 lignes (dex, date, vues).
 - **Contrôle** : les vues des 9 pages *List of generation … Pokémon* (vers lesquelles pointent la plupart des redirections), disponibles depuis fin décembre 2016. Elles servent à repérer les pics « collectifs » qui touchent beaucoup de redirections sans toucher les listes (robots probables, voir le notebook 09).
 - **Sorties** : `data/raw/wikipedia/titres.csv`, `data/raw/wikipedia/vues_journalieres.csv.gz` (et un fichier par Pokémon dans `data/raw/wikipedia/vues/`), `data/raw/wikipedia/vues_listes.csv`
+- **Versionné** : contrairement aux autres sources téléchargées, ces trois fichiers sont dans Git (8 Mo). Une nouvelle collecte prend environ une heure et peut donner des chiffres un peu différents (Wikimedia corrige parfois ses comptages) ; le script s'arrête à une date fixe (30/11/2026). Le dossier `vues/` (un fichier par Pokémon, étape intermédiaire) reste ignoré.
 
 ## 11. Événements relevés à la main : annonces, contenus additionnels, jeux mobiles
 

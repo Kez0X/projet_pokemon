@@ -7,6 +7,8 @@ data/raw/*
 !data/raw/starters/
 !data/raw/dictionnaire/
 !data/raw/annonces/
+!data/raw/wikipedia/
+data/raw/wikipedia/vues/
 data/processed/
 *.part
 

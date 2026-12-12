@@ -21,6 +21,9 @@ Sources :
    servent de contrôle (si beaucoup de redirections montent ensemble mais pas les listes, ce n'est sans doute pas
    un intérêt humain).
 
+Les fichiers finaux (titres.csv, vues_journalieres.csv.gz, vues_listes.csv) sont versionnés : une nouvelle collecte
+peut donner des chiffres un peu différents (Wikimedia corrige parfois ses comptages), et elle prend environ une heure.
+
 Sorties : data/raw/wikipedia/titres.csv, data/raw/wikipedia/vues/<dex>.csv,
           data/raw/wikipedia/vues_journalieres.csv.gz (dex, date, vues),
           data/raw/wikipedia/vues_listes.csv (date, generation, vues)
@@ -37,6 +40,7 @@ API = "https://en.wikipedia.org/w/api.php"
 VUES = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
         "{titre}/daily/{debut}/{fin}")
 DEBUT = "20150701"   # début des données de l'API Pageviews
+FIN = "20261130"     # date de fin fixe, pour que deux collectes donnent la même période
 UA = {"User-Agent": "projet-pokemon-etudiant/1.0 (analyse de donnees universitaire; python-requests)"}
 PAUSE = 1.0
 
@@ -139,7 +143,7 @@ def main():
     print(f"titres trouvés : {titres.titre.notna().sum()} / {len(titres)} "
           f"(dont {titres.article_propre.sum()} articles propres) ; sans titre : {list(titres[titres.titre.isna()].nom_en)}")
 
-    fin = (pd.Timestamp.today().replace(day=1) - pd.Timedelta(days=1)).strftime("%Y%m%d")   # dernier mois complet
+    fin = FIN
     a_faire = [r for r in titres.dropna(subset=["titre"]).itertuples() if not (SORTIE / "vues" / f"{r.dex}.csv").exists()]
     print(f"{len(a_faire)} Pokémon à télécharger (jusqu'au {fin})")
     for k, r in enumerate(a_faire, 1):
