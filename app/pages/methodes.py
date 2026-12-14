@@ -7,7 +7,8 @@ import theme as t
 dash.register_page(__name__, path="/methodes", name="Méthodes", order=9)
 
 METHODES = [
-    ("Exploration et préparation", "Table maître, percentiles, intervalles de confiance de Wilson, corrélation de Spearman",
+    ("Exploration et préparation", "Table maître, percentiles, intervalles de confiance de Wilson, corrélation de Spearman ; "
+     "concentration de la popularité (courbe de Lorenz, indice de Gini)",
      "Classement, Sur / sous-cotés, Les noms"),
     ("Régression linéaire et résidus", "Popularité prévue par les effets attendus, puis top / flop des résidus ; "
      "loi d'échelle taille / poids, indice de « mignon » contre puissance, conclusions de Le Vaillant (2020)",
@@ -31,8 +32,9 @@ METHODES = [
      "Dans le temps"),
     ("Tests (hors cours)", "Transcription phonétique (espeak-ng), test du signe sur les lignées d'évolution, "
      "Mann-Whitney, Kruskal-Wallis, test exact de Fisher, Brown-Forsythe, tests par permutation, test placebo "
-     "(fausses dates), correction de Holm pour les tests multiples",
-     "Les noms, Le réseau, Dans le temps, Biologie"),
+     "(fausses dates), correction de Holm pour les tests multiples, sondage rejoué par tirage multinomial (incertitude "
+     "des places)",
+     "Classement, Les noms, Le réseau, Dans le temps, Biologie"),
 ]
 
 SOURCES = [
@@ -68,7 +70,7 @@ def layout():
             html.Div(className="ruban"),
             html.H2("Les sources", className="question"),
             tableau(["Source", "Contenu"], SOURCES),
-            html.P("Le détail de la collecte est dans docs/sources_donnees.md, et chaque analyse dans les notebooks 01 à 10.",
+            html.P("Le détail de la collecte est dans docs/sources_donnees.md, et chaque analyse dans les notebooks 01 à 11.",
                    className="note"),
         ]),
         html.Section(className="carte-question", children=[
