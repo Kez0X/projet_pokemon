@@ -10,6 +10,7 @@ data/raw/*
 !data/raw/wikipedia/
 data/raw/wikipedia/vues/
 data/processed/
+data.zip
 *.part
 
 # Python
