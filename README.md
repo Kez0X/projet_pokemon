@@ -40,7 +40,7 @@ projet_pokemon/
 ├── data/
 │   ├── raw/<source>/             ← données brutes (en partie versionnées, voir LANCEMENT.md)
 │   └── processed/                ← sorties des notebooks (non versionné, recréé par les notebooks)
-├── notebooks/                    ← les 10 notebooks d'analyse, à lancer dans l'ordre (01 → 10)
+├── notebooks/                    ← les 11 notebooks d'analyse, à lancer dans l'ordre (01 → 11)
 └── app/                          ← le dashboard Dash (déployé sur Vercel)
     ├── dashboard.py              ← point d'entrée en local
     ├── index.py                  ← point d'entrée pour Vercel
@@ -61,7 +61,7 @@ On a fait trois schémas pour organiser le travail, et on les a tenus à jour ju
 |---|---|---|
 | [`docs/pipeline.excalidraw`](docs/pipeline.excalidraw) | La pipeline complète : **sources → collecte et préparation → analyses → dashboard → réponse**. Pour chaque source, ce qu'on avait vérifié au départ (✅ complet, ⚠️ partiel, ❓ à vérifier). Pour chaque analyse, la méthode du cours entre crochets ([TP1] à [TP4], ou « hors cours ») et qui s'en occupe (👤 Luka, 👤 Lucas, 👥 les deux). En bas, la couverture des TP. | Pour avoir la vue d'ensemble et la répartition des tâches. C'est le schéma qu'on a fait en premier, avant de coder. |
 | [`docs/questions_par_onglet.excalidraw`](docs/questions_par_onglet.excalidraw) | Une colonne par onglet du dashboard, une carte par question : la question, la réponse courte, les méthodes utilisées et les données. | Pour faire le lien entre une page du site et le notebook qui contient le calcul. |
-| [`docs/analyses.excalidraw`](docs/analyses.excalidraw) | Notre journal de bord : une carte par notebook avec **ce qu'on a fait, ce qu'on a remarqué, ce qu'on a choisi et pourquoi**, et les points d'attention. Les flèches montrent quel notebook se sert des résultats de quel autre. | Pour suivre le raisonnement dans l'ordre où on l'a eu (il est daté, du 18/11 au 12/12). |
+| [`docs/analyses.excalidraw`](docs/analyses.excalidraw) | Notre journal de bord : une carte par notebook avec **ce qu'on a fait, ce qu'on a remarqué, ce qu'on a choisi et pourquoi**, et les points d'attention. Les flèches montrent quel notebook se sert des résultats de quel autre. | Pour suivre le raisonnement dans l'ordre où on l'a eu (il est daté, du 18/11 au 14/12). |
 
 ---
 
@@ -170,6 +170,16 @@ Le détail complet (chaque étape, chaque chiffre, chaque graphique) est dans le
 4. **Le Vaillant et le mignon** : avec nos contrôles (stade, starter, légendaire, fabuleux) et type et forme du corps à la place de son classement par animal, les dragons sont plus aimés (+17 à +22 points), les insectes et les poissons moins ; à puissance égale, le « mignon » n'apporte rien.
 5. **La typologie** : quatre méthodes de clustering [TP2] (k-means, CAH Ward, GMM, DBSCAN) qui ne s'accordent pas. Comme les stats sont une règle du jeu et pas de la biologie, on a refait la typologie sans elles, et comparé la silhouette à celle de nuages sans aucun groupe : pas mieux. Il n'y a pas de familles naturelles, juste un continuum de petit à grand.
 
+### 11 · Le classement ([`notebooks/11_classement.ipynb`](notebooks/11_classement.ipynb))
+
+**La question :** qui sont les Pokémon les plus aimés, et à quel point ce classement est-il solide ?
+
+1. **Présenter les sources avant de classer** : trois sondages mesurent l'affection, Google l'attention, et le Johto Times et Pokémon of the Year ne se comparent que dans une génération. Pas de score unique (il mélangerait affection et attention, et avantagerait les Pokémon couverts par plus de sources). Wikipedia n'est pas une source de classement : 61 % des redirections ont 0 vue par jour depuis 2023, et les 58 articles propres sont réservés aux Pokémon célèbres.
+2. **L'incertitude des places** : on rejoue le sondage Reddit 2 000 fois (tirage multinomial) [hors cours]. Dracaufeu est premier dans 87 % des tirages, devant Ectoplasma ; dès la 5e place l'ordre est flou, et le bas du classement ne veut presque rien dire.
+3. **La concentration** : courbe de Lorenz et indice de Gini [hors cours]. 10 % des Pokémon reçoivent 56 % des votes ; les recherches sont dominées par une superstar (Pikachu, 8 % de toute l'attention).
+4. **Accords et désaccords** [TP1, Spearman, dans la génération] : les sondages sont très d'accord (0,87), Google beaucoup moins (0,57 et 0,64) : chercher un Pokémon n'est pas l'aimer.
+5. **2019 → 2025** : le classement est stable (0,82 à 0,92 par génération). Un test posé à l'avance sur une source indépendante (l'attention Wikipedia) ne confirme pas les mouvements apparents (Spearman 0,00) : on ne présente pas les « gagnants » comme un résultat.
+
 ---
 
 ## 5. Les principes qu'on a suivis partout
@@ -192,6 +202,7 @@ Le détail est sur le site (l'accueil résume 12 conclusions) et dans les partie
 - **Ce qui compte** : la **génération** (la 1re est la plus aimée, c'est l'effet le plus fort du projet), la **position dans la lignée** (la forme finale et la première plaisent, l'étape du milieu beaucoup moins, surtout chez les starters), être **starter**, et être **gros et fort** (les puissants plaisent, pas les petits mignons ; on aime les dragons, moins les insectes et les poissons, comme le trouvait Le Vaillant).
 - **Ce qui ne compte presque pas** : le **design** n'explique qu'une toute petite part de l'écart entre générations (plutôt la nostalgie), la **couleur**, le **son du nom**, la **place dans le réseau** de ressemblance.
 - **Par pays** : les goûts se ressemblent énormément, avec un grand axe géographique (Amérique latine contre Europe du Nord et Asie de l'Est) ; le favori de chaque pays n'est pas fiable.
+- **Le classement** : Dracaufeu en tête des votes, Pikachu des recherches ; le haut est solide, le bas ne l'est pas ; la popularité est très concentrée et le classement stable entre 2019 et 2025.
 - **Dans le temps** : Pokémon GO a été un choc énorme mais bref, les Community Days font monter le Pokémon quelques jours, puis plus rien.
 - **Une grande partie de la popularité reste inexpliquée** par tout ce qu'on a mesuré.
 
@@ -214,7 +225,7 @@ Le détail des limites de chaque source est dans [`docs/sources_donnees.md`](doc
 La répartition détaillée est sur [`docs/pipeline.excalidraw`](docs/pipeline.excalidraw) (👤 Luka, 👤 Lucas, 👥 les deux). En gros :
 
 - **Luka** : attributs PokéAPI et table maître, couleurs des images (03), noms (04), sur / sous-cotés (05), design ou nostalgie (06), réseau (07), squelette du dashboard et pages correspondantes ;
-- **Lucas** : sondages, Google Trends, Wikipedia et événements (collecte), contrôles de qualité, Pokémon of the Year 2020, pays (08), temps (09), biologie (10) ;
+- **Lucas** : sondages, Google Trends, Wikipedia et événements (collecte), contrôles de qualité, Pokémon of the Year 2020, pays (08), temps (09), biologie (10), classement (11) ;
 - **les deux** : la jointure et les contrôles du notebook 01, la relecture croisée et la cohérence entre notebooks et pages.
 
 ### Où et comment on a utilisé l'IA (Claude)
@@ -230,7 +241,8 @@ On a utilisé Claude à trois endroits :
    - **06** : Kruskal-Wallis, les régressions emboîtées ;
    - **07** : Kruskal-Wallis, les tests par permutation, la correction de Holm ;
    - **09** : Mann-Whitney, le test placebo, les tests par permutation ;
-   - **10** : le test exact de Fisher et la correction de Holm, l'AFC, la loi d'échelle en log, les régressions avec erreurs robustes, la comparaison à des nuages sans groupes.
+   - **10** : le test exact de Fisher et la correction de Holm, l'AFC, la loi d'échelle en log, les régressions avec erreurs robustes, la comparaison à des nuages sans groupes ;
+   - **11** : le tirage multinomial (sondage rejoué), la courbe de Lorenz et l'indice de Gini.
 
    Pour les méthodes vues en TP (TP1 à TP4), on ne s'est pas servi de Claude.
 3. **La rédaction de ce README.** Il a été rédigé avec Claude à partir de nos notebooks : il résume ce qu'on y avait déjà écrit (dans les cellules « Ce qu'on a fait et pourquoi »), sans ajouter d'analyse ni de choix.

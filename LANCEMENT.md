@@ -110,6 +110,7 @@ $EXEC notebooks/07_reseau.ipynb
 $EXEC notebooks/08_pays.ipynb
 $EXEC notebooks/09_temps.ipynb
 $EXEC notebooks/10_biologie.ipynb
+$EXEC notebooks/11_classement.ipynb
 ```
 
 Les dépendances entre notebooks (d'où l'ordre) :
@@ -126,6 +127,7 @@ Les dépendances entre notebooks (d'où l'ordre) :
 | 08 Pays | 01, 02 + TheToyZone + Natural Earth |
 | 09 Temps | 01, 02 + Wikipedia + événements |
 | 10 Biologie | 01, 02, 03, 05 |
+| 11 Classement | 01, 02 + Wikipedia (versionné) |
 
 Toutes les étapes aléatoires (tirage des pixels, k-means, Louvain, node2vec, t-SNE, permutations) ont une **graine fixe** : en relançant sur les mêmes données, on retombe sur les mêmes résultats.
 
