@@ -15,7 +15,7 @@ Le rendu final est un dashboard Dash, « Le Pokédex de Noël ».
 
 1. [Ce qu'il y a dans le dépôt](#1-ce-quil-y-a-dans-le-dépôt)
 2. [Les schémas Excalidraw](#2-les-schémas-excalidraw)
-3. [Lancer le projet](#3-lancer-le-projet) (trois niveaux : le site, le dashboard en local, toute la chaîne)
+3. [Lancer le projet](#3-lancer-le-projet) (le site, et le tutoriel [`LANCEMENT.md`](LANCEMENT.md))
 4. [La méthodologie et nos choix, notebook par notebook](#4-la-méthodologie-et-nos-choix-notebook-par-notebook)
 5. [Les principes qu'on a suivis partout](#5-les-principes-quon-a-suivis-partout)
 6. [Ce qu'on retient](#6-ce-quon-retient)
@@ -28,7 +28,8 @@ Le rendu final est un dashboard Dash, « Le Pokédex de Noël ».
 
 ```
 projet_pokemon/
-├── README.md                     ← ce fichier
+├── README.md                     ← ce fichier (le rapport)
+├── LANCEMENT.md                  ← le tutoriel pour lancer le projet
 ├── requirements.txt              ← paquets Python pour les scripts et les notebooks
 ├── docs/
 │   ├── sources_donnees.md        ← chaque source : d'où elle vient, comment on l'a récupérée, ses limites
@@ -37,7 +38,7 @@ projet_pokemon/
 │   └── analyses.excalidraw       ← notre journal de bord : une carte par notebook
 ├── scripts/                      ← collecte des données (un script par source) + export vers le dashboard
 ├── data/
-│   ├── raw/<source>/             ← données brutes (en partie versionnées, voir 3.3)
+│   ├── raw/<source>/             ← données brutes (en partie versionnées, voir LANCEMENT.md)
 │   └── processed/                ← sorties des notebooks (non versionné, recréé par les notebooks)
 ├── notebooks/                    ← les 10 notebooks d'analyse, à lancer dans l'ordre (01 → 10)
 └── app/                          ← le dashboard Dash (déployé sur Vercel)
@@ -54,7 +55,7 @@ Les notebooks sont enregistrés **avec leurs sorties** (tableaux, graphiques) : 
 
 ## 2. Les schémas Excalidraw
 
-On a fait trois schémas pour organiser le travail. Pour les ouvrir : glisser le fichier sur [excalidraw.com](https://excalidraw.com) (ou l'extension Excalidraw de VS Code).
+On a fait trois schémas pour organiser le travail, et on les a tenus à jour jusqu'à la fin (dernière mise à jour le 14/12 : état final des sources sur la pipeline, chiffres alignés sur les notebooks, questions qu'on n'a finalement pas traitées signalées comme telles). Pour les ouvrir : glisser le fichier sur [excalidraw.com](https://excalidraw.com) (ou l'extension Excalidraw de VS Code).
 
 | Fichier | Ce qu'il montre | Quand le regarder |
 |---|---|---|
@@ -66,252 +67,108 @@ On a fait trois schémas pour organiser le travail. Pour les ouvrir : glisser le
 
 ## 3. Lancer le projet
 
-Il y a trois niveaux, du plus simple au plus complet.
+**Le projet se voit directement sur le site, sans rien installer : https://projet-pokemon-gules.vercel.app/**
 
-### 3.1 Niveau 1 : regarder le site
-
-Rien à installer : **https://projet-pokemon-gules.vercel.app/**
-
-Les onglets : Accueil (calendrier de l'Avent avec 12 conclusions), Classement, Sur / sous-cotés, Design ou nostalgie, Les noms, Biologie, Le réseau, Le monde, Dans le temps, Méthodes.
-
-### 3.2 Niveau 2 : le dashboard en local (sans retélécharger les données)
-
-Les CSV dont le dashboard a besoin sont déjà dans `app/data/` : pas besoin de relancer les notebooks.
-
-```bash
-cd projet_pokemon
-python3 -m venv .venv
-.venv/bin/pip install -r app/requirements.txt
-.venv/bin/python app/dashboard.py
-```
-
-Puis ouvrir http://127.0.0.1:8050.
-
-(Sous Windows, remplacer `.venv/bin/python` par `.venv\Scripts\python`, et pareil pour `pip`.)
-
-### 3.3 Niveau 3 : toute la chaîne (données → notebooks → dashboard)
-
-On a travaillé sous Linux (Fedora) avec **Python 3.13**.
-
-#### Étape 0 : l'environnement
-
-```bash
-cd projet_pokemon
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-
-# Le notebook 04 (les noms) a besoin du programme espeak-ng (transcription phonétique),
-# qui ne s'installe pas avec pip :
-sudo apt install espeak-ng      # Debian / Ubuntu
-# sudo dnf install espeak-ng    # Fedora
-# brew install espeak-ng        # macOS
-```
-
-#### Étape 1 : ce qui est déjà dans le dépôt, et ce qu'il faut télécharger
-
-Les données qu'on **ne peut pas retélécharger à l'identique** sont versionnées (elles sont déjà là après le clone) :
-
-| Dossier | Pourquoi il est versionné |
-|---|---|
-| `data/raw/johto_times_2025/` | votes relevés par nous dans la vidéo des résultats (OCR + lecture à l'œil) |
-| `data/raw/pokemon_of_the_year_2020/` | le site officiel peut disparaître |
-| `data/raw/starters/` | saisie à la main (refaisable avec `build_starters.py`) |
-| `data/raw/annonces/` | événements relevés à la main dans Wikipedia |
-| `data/raw/dictionnaire/` | dictionnaire anglais, pour avoir le même résultat sur toutes les machines |
-| `data/raw/wikipedia/` | 1 h de collecte, et Wikimedia corrige parfois ses comptages (8 Mo) |
-
-Tout le reste se retélécharge avec les scripts de `scripts/`, **depuis la racine du projet**, dans cet ordre :
-
-```bash
-.venv/bin/python scripts/download_pokeapi.py          # EN PREMIER : les numéros de Pokédex servent de clé à tous les autres
-.venv/bin/python scripts/download_sprites.py          # ~130 Mo d'images, reprend où il s'est arrêté
-.venv/bin/python scripts/build_starters.py            # (déjà versionné, optionnel)
-.venv/bin/python scripts/download_reddit_2019.py
-.venv/bin/python scripts/download_thetoyzone.py
-.venv/bin/python scripts/download_google_trends.py    # TRÈS LONG (> 1 h), reprend où il s'est arrêté
-.venv/bin/python scripts/download_community_days.py
-.venv/bin/python scripts/download_sorties.py
-.venv/bin/python scripts/download_naturalearth.py
-.venv/bin/python scripts/download_poty_2020.py        # (déjà versionné, optionnel)
-.venv/bin/python scripts/download_wikipedia_vues.py   # (déjà versionné, optionnel : ~1 h)
-.venv/bin/python scripts/build_annonces.py            # (déjà versionné, optionnel)
-```
-
-Il manque volontairement `download_google_trends_bas.py` : il a besoin d'un fichier produit par le notebook 02, voir l'étape 2.
-
-Le détail de chaque source (URL, méthode, contenu, limites) est dans [`docs/sources_donnees.md`](docs/sources_donnees.md). Nos données ont été récupérées les 16 et 17/11/2026 (le 05/12 pour Wikipedia).
-
-**Attention à Google Trends.** On l'interroge avec `pytrends`, une bibliothèque non officielle archivée en 2024. Elle marchait encore en novembre 2026, mais Google limite fortement les requêtes (le script fait 12 s de pause entre deux lots et attend plus longtemps en cas de refus). En plus, Google Trends travaille sur un échantillon : une nouvelle collecte peut donner des valeurs un peu différentes des nôtres. Si la collecte bloque, le dashboard (niveau 2) et les notebooks enregistrés avec leurs sorties montrent nos résultats.
-
-#### Étape 2 : les notebooks, dans l'ordre
-
-Les notebooks lisent `../data/raw` et écrivent dans `../data/processed` : ils doivent tourner **depuis le dossier `notebooks/`** (c'est le cas par défaut dans Jupyter et dans VS Code avec notre réglage). On peut les ouvrir avec `.venv/bin/jupyter lab`, ou les exécuter en ligne de commande :
-
-```bash
-EXEC=".venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1"
-
-$EXEC notebooks/01_table_maitre.ipynb
-```
-
-**Le notebook 02 se lance en deux fois**, parce que la deuxième collecte Google Trends dépend de lui :
-
-1. lancer `02_popularite_sources.ipynb` : il écrit `data/processed/trends_a_recollecter.csv` (la liste des Pokémon du bas du classement à recollecter), puis s'arrête en erreur à la partie 4 parce que `data/raw/google_trends_bas/` n'existe pas encore. C'est normal ;
-2. lancer la deuxième collecte (environ 165 lots, donc au moins 30 min, plus si Google refuse des requêtes) :
-   ```bash
-   .venv/bin/python scripts/download_google_trends_bas.py
-   ```
-3. relancer le notebook 02 en entier.
-
-Puis le reste, dans l'ordre :
-
-```bash
-$EXEC notebooks/02_popularite_sources.ipynb
-$EXEC notebooks/03_couleurs_sprites.ipynb    # k-means sur les 1 025 images : quelques minutes
-$EXEC notebooks/04_noms.ipynb                # a besoin d'espeak-ng
-$EXEC notebooks/05_sur_sous_cotes.ipynb
-$EXEC notebooks/06_conception.ipynb
-$EXEC notebooks/07_reseau.ipynb
-$EXEC notebooks/08_pays.ipynb
-$EXEC notebooks/09_temps.ipynb
-$EXEC notebooks/10_biologie.ipynb
-```
-
-Les dépendances entre notebooks (d'où l'ordre) :
-
-| Notebook | A besoin de |
-|---|---|
-| 01 Table maître | données brutes (PokéAPI, sondages, starters) |
-| 02 Popularité | 01 + Google Trends (les deux collectes) + Johto Times + dictionnaire |
-| 03 Couleurs | 01 + images |
-| 04 Noms | 01, 02 (+ espeak-ng) |
-| 05 Sur / sous-cotés | 01, 02 |
-| 06 Conception | 01, 02, 03, 05 |
-| 07 Réseau | 01, 02, 03, 05 |
-| 08 Pays | 01, 02 + TheToyZone + Natural Earth |
-| 09 Temps | 01, 02 + Wikipedia + événements |
-| 10 Biologie | 01, 02, 03, 05 |
-
-Toutes les étapes aléatoires (tirage des pixels, k-means, Louvain, node2vec, t-SNE, permutations) ont une **graine fixe** : en relançant sur les mêmes données, on retombe sur les mêmes résultats.
-
-#### Étape 3 : mettre à jour le dashboard
-
-```bash
-.venv/bin/python scripts/exporter_dashboard.py   # copie les CSV utiles de data/processed vers app/data
-.venv/bin/python app/dashboard.py                 # http://127.0.0.1:8050
-```
-
-`app/data/` est versionné (contrairement à `data/processed/`) pour que le site déployé sur Vercel ait toutes les analyses. Sur Vercel, le « Root Directory » est `app` et l'entrée est `app/index.py`.
+Pour le lancer chez soi (le dashboard en local en trois commandes, ou toute la chaîne : téléchargement des sources, notebooks dans l'ordre, export vers le dashboard), tout est expliqué pas à pas dans [`LANCEMENT.md`](LANCEMENT.md).
 
 ---
 
 ## 4. La méthodologie et nos choix, notebook par notebook
 
-Chaque notebook suit la même logique : on **découvre** les données avant de calculer, on fait l'analyse, puis une cellule **« Ce qu'on a fait et pourquoi »** explique chaque choix. Ce qui suit en est le résumé : le détail (et les chiffres) est dans les notebooks.
+Le détail complet (chaque étape, chaque chiffre, chaque graphique) est dans les notebooks, dans les cellules **« Ce qu'on a fait et pourquoi »**. Ici on résume le raisonnement : la question qu'on s'est posée, ce qu'on a vu dans les données, et ce qu'on a choisi de faire en conséquence. Entre crochets, la partie du cours ([TP1] exploration, [TP2] clustering, [TP3] réseaux, [TP4] transformations) ou [hors cours].
 
-### 01 · La table maître (une ligne = un Pokémon)
+### 01 · La table maître ([`notebooks/01_table_maitre.ipynb`](notebooks/01_table_maitre.ipynb))
 
-**But :** une table de base avec les 1 025 espèces (clé : le numéro de Pokédex), leurs attributs (PokéAPI) et les sources de popularité qui ont déjà un numéro. **Méthodes :** découverte des données, jointures, contrôles de qualité [TP1].
+**La question :** comment avoir une table propre, une ligne par Pokémon, dont toutes les analyses peuvent partir ? [TP1]
 
-- **Une seule forme par espèce (la forme par défaut).** Les sondages votent pour « le Pokémon », pas pour sa méga-évolution ou sa forme régionale. Avec plusieurs formes, un même Pokémon compterait plusieurs fois.
-- **Le stade d'évolution calculé en remontant la lignée** (`evolves_from_species_id`), avec une catégorie à part « sans évolution » : beaucoup sont des légendaires, les mettre au stade 1 avec les débuts de lignée aurait mélangé deux choses.
-- **Pas de score de popularité combiné.** Chaque source garde sa colonne : elles n'ont ni le même public ni la même taille, et une moyenne effacerait justement les différences qu'on veut étudier. C'est une décision qu'on a gardée dans tout le projet.
-- **Jointures sur le numéro de Pokédex, vérifiées par les noms.** Pour Pokémon of the Year 2020, on a pris deux fichiers (l'Excel de Will Sutton et les listes extraites du site officiel) : les comparer ligne à ligne nous a fait trouver une faute de saisie sur Rayquaza dans l'Excel.
-- **Chaque manquant expliqué**, pas seulement compté (un seul type, Reddit qui s'arrête à la génération 7…). Une case vide sans explication = une jointure ratée.
-- **On garde les valeurs extrêmes** (Tukey sert à repérer, pas à supprimer : ce sont de vrais Pokémon), et une colonne `poids_plafonne` pour les 999,9 kg du jeu au lieu de les effacer.
-- **Pas de mise à l'échelle dans la table** : la bonne transformation dépend de la méthode, chaque notebook fait la sienne.
+1. **Les formes.** On a vu que la taille et le poids sont rangés par forme (méga-évolutions, formes régionales), pas par espèce. On garde la forme par défaut, parce que les sondages votent pour « le Pokémon » et qu'avec plusieurs formes un même Pokémon compterait plusieurs fois.
+2. **Le stade d'évolution.** Il n'existe pas dans PokéAPI, donc on le calcule en remontant la lignée (`evolves_from_species_id`). On a vu que 201 Pokémon n'évoluent pas, dont 84 légendaires ou fabuleux : on les met dans une catégorie « sans évolution », sinon ils brouillent la comparaison des stades. On garde les bébés tels quels (Pichu stade 1, Pikachu stade 2), comme les joueurs voient la lignée.
+3. **Les sources de popularité.** On ne fait pas de score unique : les sources n'ont ni le même public ni la même taille, et une moyenne effacerait les différences qu'on veut étudier. Les jointures se font sur le numéro de Pokédex, vérifiées en comparant les noms. Pour Pokémon of the Year 2020, comparer l'Excel et le site officiel nous a fait trouver une faute de saisie sur Rayquaza.
+4. **La qualité (démarche du TP1).** On explique chaque manquant au lieu de le compter (un seul type, Reddit qui s'arrête à la génération 7…) : une case vide sans explication voudrait dire une jointure ratée. On garde les valeurs extrêmes (Tukey sert à repérer, et ce sont de vrais Pokémon) et on ajoute une colonne `poids_plafonne` pour les 999,9 kg du jeu. Pas de mise à l'échelle dans la table : elle dépend de la méthode, chaque notebook fait la sienne.
 
-### 02 · La popularité, source par source
+### 02 · La popularité, source par source ([`notebooks/02_popularite_sources.ipynb`](notebooks/02_popularite_sources.ipynb))
 
-**But :** mettre les quatre sources (Reddit 2019, Johto Times 2025, Google Trends, Pokémon of the Year 2020) sur une échelle commune et voir si elles sont d'accord. **Méthodes :** percentiles, Spearman, intervalle de Wilson [TP1 + hors cours].
+**La question :** quatre sources (Reddit 2019, Johto Times 2025, Google Trends, Pokémon of the Year 2020) sans les mêmes unités : comment les comparer sans les fusionner ?
 
-- **Google Trends ne donne que du relatif** (5 termes par requête qui se partagent 100). On met dans chaque lot une même **ancre (Gengar)** et on divise par elle : tout le monde est exprimé « en fois Gengar ».
-- **Une deuxième collecte pour le bas du classement.** Gengar prenait presque tout le lot, les Pokémon peu cherchés tombaient à 0 ou 1. On a recollecté le bas avec une ancre faible (Chuchmur), reliée à Gengar par une « échelle à deux barreaux » via Goupix, plus un lot de contrôle.
-- **28 noms retirés de Google Trends** (Persian, Onix, Ditto, Mew…) parce que leurs recherches portaient sur le mot et pas sur le Pokémon. Règle : liste à la main + dictionnaire anglais, et on ne retire que si le percentile Google dépasse celui du Johto Times de plus de 0,35 (le 90e percentile de l'écart). Ils restent dans les sondages.
-- **67 pays gardés** (moins de 25 % de zéros) : dans un pays presque vide, tous les Pokémon ont le même percentile.
-- **Le percentile comme échelle commune** : « fait mieux que X % des Pokémon de la source » veut dire la même chose partout, et Pikachu ne déforme pas l'échelle. Pour comparer au Johto Times (qui ne donne que des parts **dans la génération**), on calcule aussi un percentile dans la génération.
-- **Spearman partout** : on compare des classements, et les valeurs vont de 0,001 à 6 × Gengar (Pearson serait écrasé).
-- **Wilson plutôt que l'intervalle classique** pour l'incertitude des sondages : les proportions sont minuscules (< 1 %), la formule classique peut donner des bornes négatives.
-- **Populaire partout / quelque part / nulle part** : top 10 % de la génération dans chaque source, vérifié avec la borne basse de Wilson.
+1. **Google Trends n'est que relatif** (5 termes par requête qui se partagent 100). On a mis le même Pokémon, Gengar, dans chaque requête et divisé par lui : tout est exprimé « en fois Gengar ». En vérifiant la collecte, on a vu qu'un lot vaut soit 100 soit 0 : un 0 partout veut dire « pas assez de recherches », pas « personne n'aime ».
+2. **Des noms qui sont des mots.** En haut du classement, on a vu Persian, Durant, Onix (la voiture)… On les a d'abord gardés avec une étiquette, mais ils faussaient tout par pays (Persian « le plus cherché » de 15 pays). On retire donc 28 noms de Google Trends : une liste à la main, complétée par le dictionnaire anglais, avec une règle mesurable (percentile Google au-dessus de celui du Johto Times de plus de 0,35, le 90e percentile de l'écart). Ils restent dans les sondages.
+3. **Gengar était une ancre trop forte** : 89 % de chaque requête en médiane, donc les Pokémon peu cherchés tombaient à 0. On a recollecté les 645 Pokémon du bas avec une ancre faible (Chuchmur), reliée à Gengar par Goupix (une liaison directe aurait fait ~26 % d'erreur d'arrondi), avec un lot de contrôle. Les 0 des recollectés passent de 12 % à 5 %, et on a découvert que la première collecte défavorisait les Pokémon rangés à côté d'une star.
+4. **Une échelle commune : le percentile.** « Fait mieux que X % des Pokémon de la source » veut dire la même chose partout, et Pikachu ne déforme pas l'échelle. On garde 67 pays (moins de 25 % de 0), seuil choisi avant de voir le résultat. Pour comparer au Johto Times (parts dans la génération), on calcule aussi un percentile dans la génération.
+5. **L'incertitude des sondages** : intervalle de Wilson [hors cours], parce que les proportions sont minuscules et que l'intervalle classique donne des bornes négatives. Reddit est fiable en haut (2 points) et flou en bas (~25 points) : c'est pour ça que « populaire » veut dire top 10 % de la génération.
+6. **L'accord** [TP1, Spearman, parce qu'on compare des classements] : les deux sondages sont très d'accord (0,87), Google moins (0,57 et 0,64). Les plus gros désaccords montrent que Google mesure l'attention (Pokémon utiles en jeu, légendaires à chasser), pas l'affection. Résultat : 48 Pokémon populaires partout, 132 quelque part, 845 nulle part, et seulement 24 changements avec la borne basse de Wilson.
 
-### 03 · Les couleurs, à partir des images
+### 03 · Les couleurs, à partir des images ([`notebooks/03_couleurs_sprites.ipynb`](notebooks/03_couleurs_sprites.ipynb))
 
-**But :** la couleur officielle de PokéAPI est trop grossière (Dracaufeu est « rouge »). On calcule nous-mêmes le nombre de couleurs, la couleur dominante et la part du corps de chaque couleur. **Méthodes :** k-means sur les pixels, coude et silhouette, CAH [TP2] ; ouverture morphologique [hors cours].
+**La question :** la couleur officielle est trop grossière (Dracaufeu est « rouge ») : combien de couleurs a vraiment chaque Pokémon, et laquelle domine ?
 
-- **L'artwork officiel plutôt que les sprites de jeu** : même style pour toutes les générations, donc des couleurs comparables.
-- **k-means sur les pixels (R, V, B)**, avec k = 8 pour tout le monde : coude et silhouette ne donnaient pas le même k selon le Pokémon, on a préféré un k assez grand pour ne rater aucune couleur, puis **fusionner les nuances** avec une CAH (lien moyen) sur les centres, coupée à un seuil de ΔE dans l'espace **Lab** (où la distance correspond à ce que voit l'œil, contrairement au RGB).
-- **Enlever le contour noir du dessin par sa forme, pas par sa couleur** (un trait fin, contrairement aux vraies zones noires comme les oreilles de Pikachu) : ouverture morphologique sur le masque des pixels sombres. On a vérifié que le réglage du rayon change très peu les résultats.
-- **Une graine par Pokémon** (graine + numéro) : sinon relancer une cellule au milieu changeait les tirages de tous les suivants.
-- **On garde les deux couleurs** (officielle et calculée) : elles ne mesurent pas la même chose.
+1. **Le k-means sur les pixels** [TP2] : chaque pixel est un point (R, V, B), les centres sont la palette. Le coude et la silhouette ne donnaient pas le même k selon le Pokémon (2 pour Pikachu, 10 pour Dracaufeu), donc on prend k = 8 pour tout le monde et on fusionne ensuite les nuances, plutôt que de chercher un k instable par Pokémon.
+2. **Fusionner les nuances** : CAH (lien moyen) [TP2] sur les centres, coupée à un seuil de distance dans l'espace Lab [hors cours], parce qu'en RGB la distance ne correspond pas à ce que voit l'œil.
+3. **Le contour noir** comptait comme une couleur chez presque tous les Pokémon. Une première version enlevait la couleur la plus sombre et enlevait aussi les oreilles de Pikachu. On a donc repéré le contour par sa forme (un trait fin) avec une ouverture morphologique [hors cours], et vérifié que le réglage change très peu les résultats.
+4. **Reproductible** : au début, relancer une cellule changeait les pixels tirés pour tous les Pokémon suivants, donc chaque Pokémon a sa propre graine.
+5. **Ce que ça donne** : 3 couleurs importantes en médiane, de 2,7 en génération 1 à environ 3,7 en génération 9. Notre couleur dominante ne tombe sur la couleur officielle que dans 51 % des cas : elles ne mesurent pas la même chose, on garde les deux.
 
-### 04 · Les noms (symbolique sonore, « Pokémonastics »)
+### 04 · Les noms ([`notebooks/04_noms.ipynb`](notebooks/04_noms.ipynb))
 
-**But :** retrouver le résultat de Kawahara et al. (2018), un nom japonais avec plus de consonnes voisées = un Pokémon plus lourd, puis le tester en français et en anglais, et voir si le son du nom joue sur la popularité. **Méthodes :** Spearman [TP1], test du signe, Mann-Whitney, correction de Holm [hors cours].
+**La question :** un nom « dur » fait-il un Pokémon plus lourd (Kawahara et al., 2018, en japonais) ? Et en français, en anglais ? Le son du nom joue-t-il sur la popularité ?
 
-- **Japonais codé depuis les kana** (comme Kawahara), longueur en **mores**, consonnes voisées comptées avec le signe ゛ par décomposition Unicode.
-- **Français et anglais via une transcription phonétique (espeak-ng)** : l'orthographe n'est pas la prononciation (le x de Ronflex, les lettres muettes). Vérifiée à la main sur un échantillon.
-- **Le test le plus propre : chaque Pokémon contre sa pré-évolution** (test du signe sur les paires) : dans une paire, type, génération et design sont presque les mêmes et ne peuvent pas créer un faux lien.
-- **Pour la popularité, le nom anglais d'abord** (les votants de Reddit et du Johto Times sont anglophones), le **percentile dans la génération** (sinon un faux lien passe par la génération, les noms s'allongent au fil du temps), et **Holm** parce qu'on fait des dizaines de tests.
-- **On lit le rho, pas seulement la p-valeur** : avec 1 025 Pokémon, un lien minuscule devient « significatif ».
+1. **Le japonais** est codé depuis les kana, comme Kawahara : longueur en mores, consonnes voisées comptées avec le signe ゛. On retrouve son résultat : 16 kg en médiane sans consonne voisée, 55 kg avec deux.
+2. **Le français et l'anglais** : une première version codait les lettres, avec des erreurs (le x de Ronflex, les lettres muettes). On passe par une transcription phonétique (espeak-ng) [hors cours], vérifiée à la main. Même sens en anglais (plus faible), très faible en français.
+3. **Le test le plus propre** : chaque Pokémon contre sa pré-évolution, avec un test du signe [hors cours], parce que dans une paire le type, la génération et le design ne changent presque pas. Le nom s'allonge en évoluant dans 90 % des paires en japonais, 76 % en anglais, 67 % en français.
+4. **La popularité** : on teste d'abord le nom anglais, celui que voient les votants. Une première version trouvait un lien avec Reddit, qui venait en fait de la génération (les noms s'allongent, les récents sont moins aimés) : avec le percentile dans la génération, il disparaît. Correction de Holm [hors cours] parce qu'on fait des dizaines de tests. Résultat : presque rien.
 
-### 05 · Sur-cotés et sous-cotés
+### 05 · Sur-cotés et sous-cotés ([`notebooks/05_sur_sous_cotes.ipynb`](notebooks/05_sur_sous_cotes.ipynb))
 
-**But :** retirer les effets « évidents » (génération, stade, starter, légendaire, fabuleux, type) et regarder ce qui reste. **Méthodes :** régression linéaire et logistique, résidus [hors cours] ; top / flop [TP1].
+**La question :** une fois retirés les effets évidents (génération, stade, starter, légendaire, fabuleux, type), qui est plus ou moins aimé que prévu ?
 
-- **Une régression par source**, et un Pokémon sur-coté dans toutes les sources est bien plus solide qu'un sur-coté chez un seul public.
-- **Volontairement pas le design dans le modèle** (stats, taille, couleurs) : c'est ce qu'on veut retrouver dans les résidus.
-- **Erreurs robustes HC3** (la variance n'est pas la même chez les légendaires et les autres) et **R² ajusté** pour comparer les modèles.
-- **Le modèle a été corrigé en regardant les données** : bonus starter par stade (l'étape du milieu des starters est beaucoup moins aimée), stade 2 séparé en « milieu » et « final », catégorie à part pour les Pokémon placés au milieu à cause d'un bébé (Pikachu après Pichu), une indicatrice par type (le second type compte aussi).
-- **Pokémon of the Year : régression logistique** (« publié ou non » est connu pour les 890 Pokémon votables, alors qu'on n'a que le top 30 de chaque région).
+1. **Une régression linéaire par source** [hors cours] : le résidu (réel − prévu) dit si un Pokémon est sur- ou sous-coté. On ne met volontairement pas le design dans le modèle, puisque c'est ce qu'on veut retrouver dans les résidus. Erreurs robustes (HC3) et R² ajusté pour comparer les modèles.
+2. **Le modèle corrigé en regardant les données** : on a vu que l'étape du milieu des starters est beaucoup moins aimée que les deux autres, donc un bonus starter par stade. Puis que c'est vrai hors starters aussi : on sépare « milieu » et « forme finale » (le R² ajusté gagne 6 à 9 points dans les sondages), et on met à part les Pokémon placés au milieu à cause d'un bébé.
+3. **Pokémon of the Year** : régression logistique [hors cours], parce qu'on ne connaît que « publié ou non ».
+4. **Ce que ça donne** : les effets attendus expliquent environ 38 à 46 % de la popularité selon la source. Les sondages ne sont pas d'accord sur les légendaires (moins aimés sur Reddit, plus au Johto Times). Les sur-cotés partout (Zorua, Lucario, Rocabot…) sont jugés avec le même seuil de 10 % qu'au notebook 02.
 
-### 06 · Design ou nostalgie ?
+### 06 · Design ou nostalgie ? ([`notebooks/06_conception.ipynb`](notebooks/06_conception.ipynb))
 
-**But :** les Pokémon ont-ils changé au fil des générations, et les récents sont-ils moins aimés à cause de leur design ou par nostalgie ? **Méthodes :** ACP, critère de Kaiser, cercles des corrélations [TP4] ; Kruskal-Wallis, Spearman [TP1] ; régressions emboîtées [hors cours].
+**La question :** les Pokémon ont-ils changé au fil des générations, et les récents sont-ils moins aimés à cause de leur design ?
 
-- **Taille et poids en log**, et **standardisation avant l'ACP** (sinon le total des stats écrase la saturation juste à cause de l'unité). La teinte est laissée de côté : c'est un angle, 1° et 359° sont presque la même couleur.
-- **Kruskal-Wallis et Spearman ensemble** : le premier dit si les générations diffèrent, le second s'il y a une tendance. Tendances refaites **sans légendaires et à stade égal**.
-- **Trajectoire des centres des générations** dans le plan factoriel, avec les Pokémon en fond pour montrer que l'écart entre centres est petit devant l'étalement.
-- **Le test central** : partir du modèle du notebook 05, ajouter l'apparence puis les stats, et mesurer de combien l'écart entre générations diminue. On écrit aussi ce que ça ne prouve pas (des différences qu'on ne mesure pas peuvent exister). En indice direct, le nombre de participants du Johto Times par génération.
+1. **Les tendances** : Kruskal-Wallis [hors cours] pour « les générations diffèrent-elles ? » et Spearman [TP1] pour « ça monte ou ça descend ? », refaits sans légendaires et à stade égal. Les récents ont plus de couleurs et sont un peu plus forts, pas plus grands.
+2. **L'ACP** [TP4] sur 12 attributs (log pour la taille et le poids, standardisation, sans la teinte qui est un angle) : 1er axe « gros et fort », 2e « coloré ». La trajectoire des centres des générations glisse vers « plus fort et plus coloré ».
+3. **Le test central** : dans un modèle qui part des effets attendus du notebook 05, on ajoute l'apparence puis les stats [hors cours, régressions emboîtées]. Le design n'explique que 2 à 4 % de l'écart entre générations. Un indice direct va dans le même sens : les participants du Johto Times baissent à chaque génération (14 478 pour Kanto, 9 254 pour Paldea). Ça ne prouve pas la nostalgie, juste que ce n'est pas le design qu'on mesure.
 
-### 07 · Le réseau de similarité
+### 07 · Le réseau de ressemblance ([`notebooks/07_reseau.ipynb`](notebooks/07_reseau.ipynb))
 
-**But :** relier chaque Pokémon à ceux qui lui ressemblent et voir si la place dans le réseau dit quelque chose de la popularité. **Méthodes :** graphe kNN cosinus, node2vec, t-SNE [TP4] ; Louvain, centralités, comparaison à un graphe aléatoire, assortativité [TP3].
+**La question :** les Pokémon qui se ressemblent sont-ils aimés pareil, et la place dans le réseau compte-t-elle ?
 
-- **Un vecteur de 56 nombres** (types, stats, gabarit, couleur, forme, couleurs de l'image), **sans la popularité ni la génération** : sinon les populaires seraient voisins par construction.
-- **Chaque bloc a le même poids** (divisé par la racine de son nombre de colonnes) : sinon les 18 colonnes de types pèseraient 9 fois plus que le gabarit.
-- **kNN plutôt qu'un seuil** (tout le monde a des voisins), symétrisé, **k = 10** choisi avec un tableau de l'effet de k.
-- **Comparaison à un graphe aléatoire G(n, m)** pour donner un sens au clustering et à la modularité.
-- **Louvain pondéré, stabilité vérifiée sur 10 graines (ARI)**.
-- **Tests sur les sources et sur les résidus du 05** (pour voir si un lien passe par des effets déjà connus), **Holm** sur les 42 tests de centralités, **permutations** pour l'assortativité.
-- **t-SNE plutôt qu'ACP pour la carte** (il garde les voisinages), qualité mesurée avec la trustworthiness.
+1. **Le vecteur** : types, stats, gabarit, couleur, forme, couleurs de l'image, **sans la popularité ni la génération** (sinon les populaires seraient voisins par construction). Chaque bloc a le même poids, sinon les 18 colonnes de types pèseraient 9 fois plus que le gabarit.
+2. **Le graphe** [TP4] : 10 plus proches voisins (similarité cosinus), choisi avec un tableau de l'effet de k. Comparé à un graphe aléatoire de même taille [TP3] : beaucoup plus de triangles (0,33 contre 0,01), donc de vraies familles.
+3. **Les communautés** : Louvain [TP3], stable sur 10 graines. Elles diffèrent en popularité (Kruskal-Wallis [hors cours]), mais plus du tout sur les résidus du 05 après Holm : ça passait par le type.
+4. **Centralités et voisins** [TP3] : être central ou original ne change rien (rho de 0,15 au plus après Holm). Les populaires ont des voisins populaires (test par permutation [hors cours]), mais beaucoup moins une fois les effets attendus retirés. node2vec et t-SNE [TP4] pour la carte.
 
-### 08 · La popularité par pays
+### 08 · La popularité par pays ([`notebooks/08_pays.ipynb`](notebooks/08_pays.ipynb))
 
-**But :** le Pokémon préféré de chaque pays, des groupes de pays aux goûts proches, et les pays voisins aiment-ils les mêmes Pokémon ? **Méthodes :** k-means, CAH Ward, silhouette [TP2] ; MDS, t-SNE, Moran, LISA [TP4].
+**La question :** chaque pays a-t-il son Pokémon préféré, des pays ont-ils les mêmes goûts, et les voisins aiment-ils les mêmes Pokémon ?
 
-- **« Le plus cherché » ne distingue pas les pays** (Pikachu presque partout) : on passe à la **surreprésentation**, la définition de l'étude TheToyZone, pour pouvoir s'y comparer.
-- **Retirer le fond commun avant de grouper** (on centre chaque Pokémon) : tous les pays cherchent à peu près la même chose.
-- **Deux méthodes de clustering** (k-means et CAH Ward) : si les deux trouvent les mêmes groupes, on peut y croire davantage.
-- **Le biais de langue** : on cherche les noms anglais, et en France ou en Allemagne la plupart des noms sont différents. On a refait les analyses sur les **Pokémon au nom identique dans 5 langues**, reclassés entre eux.
-- **Moran et LISA avec les 4 plus proches voisins** (beaucoup de pays sont des îles ou n'ont pas de voisin parmi les 67), distances dans une projection à surfaces égales, 999 permutations. Robustesse : 3 à 6 voisins, sans l'Asie de l'Est, sans les Pokémon à pic suspect.
-- **Une partie « ce qu'on peut conclure, et ce qu'on ne peut pas »** à la fin du notebook, parce que cette source a beaucoup de pièges.
+1. **Le plus cherché** : Pikachu dans 62 pays sur 67, donc ça ne distingue pas les pays. On passe à la surreprésentation (comme TheToyZone). On a vu que les plus gros favoris sont des mots locaux (Brionne est une ville de l'Eure) : on ignore les pics au-dessus de ×10. L'accord avec TheToyZone n'est que de 15 % (7 fois plus que le hasard). Les favoris restent une illustration.
+2. **Les groupes de pays** : on retire d'abord le goût commun à tous les pays, puis k-means et CAH Ward [TP2] pour voir si deux méthodes trouvent les mêmes groupes, et MDS et t-SNE [TP4].
+3. **Le biais de langue** : on cherche les noms anglais, et le groupe France-Allemagne-Suisse-Autriche venait de là. On refait tout sur les Pokémon au nom identique dans 5 langues : il reste deux familles solides, l'Amérique hispanophone et l'Asie de l'Est.
+4. **Moran et LISA** [TP4], avec les 4 plus proches voisins (beaucoup de pays sont des îles) et 999 permutations : les voisins se ressemblent (Moran 0,82 sans le biais de langue), et la génération 1 est plus cherchée en Amérique du Sud qu'en Asie de l'Est (0,78). Robuste avec 3 à 6 voisins et sans l'Asie de l'Est. Une ancienne mesure de la nostalgie suivait Pikachu et cachait ce résultat.
 
-### 09 · La popularité dans le temps
+### 09 · La popularité dans le temps ([`notebooks/09_temps.ipynb`](notebooks/09_temps.ipynb))
 
-**But :** l'attention bouge-t-elle avec les événements (Pokémon GO, sorties des jeux, films, Community Days) ? **Source :** vues journalières des pages Wikipedia anglaises, 2015-2026. **Méthodes :** séries temporelles, k-means sur la forme des courbes [TP1, TP2] ; Mann-Whitney, test placebo, permutations [hors cours].
+**La question :** l'attention (vues Wikipedia anglais, 2015-2026) bouge-t-elle avec les événements ?
 
-- **Explorer, puis confirmer.** Avec 1 025 séries sur 11 ans, on trouve forcément des coïncidences. Les trois questions testées (Pokémon GO, jeux, Community Days) et leur méthode ont été **fixées avant d'explorer** ; ce que l'exploration fait ressortir reste une piste.
-- **Chaque Pokémon comparé à lui-même** (rapport après / avant) : un article propre et une redirection n'ont pas du tout le même niveau.
-- **Les robots retirés avec une règle simple** (un pic d'un seul jour à plus de 10 fois la médiane du mois, entouré de jours normaux).
-- **Un test placebo pour les jeux** : Mann-Whitney trouvait déjà des écarts « significatifs » à des dates sans aucun jeu, donc on juge l'écart par rapport à des fausses dates. Même idée (permutations) pour les Community Days.
+1. **Explorer puis confirmer** : avec 1 025 séries sur 11 ans, on trouve forcément des coïncidences. Les trois questions testées (Pokémon GO, sorties des jeux, Community Days) et leur méthode ont été fixées avant d'explorer ; le reste (films, annonces, familles de courbes avec un k-means [TP2]) reste une piste.
+2. **Les pièges** : les niveaux d'un article et d'une redirection ne se comparent pas, donc chaque Pokémon est comparé à lui-même. Les pics d'un seul jour (robots) sont remplacés par la médiane.
+3. **Les tests** [hors cours] : chaque cause de pic comparée à des dates tirées au hasard. Pour les jeux, Mann-Whitney trouvait des écarts même à des dates sans jeu, donc test placebo. Pour les Community Days, test par permutation.
+4. **Ce que ça donne** : Pokémon GO ×20 pour la génération 1 en juillet 2016, effacé en six mois ; un jeu qui reprend une génération donne peut-être +20 %, seul Diamant Étincelant / Perle Scintillante est net ; un Community Day fait +28 % pendant trois jours. C'est de l'attention, pas de l'affection.
 
-### 10 · Biologie
+### 10 · Biologie ([`notebooks/10_biologie.ipynb`](notebooks/10_biologie.ipynb))
 
-**But :** le Feu est-il rouge ? Les Pokémon suivent-ils les lois des animaux ? Les conclusions de Le Vaillant (2020) tiennent-elles ? Les petits mignons sont-ils plus aimés ? Existe-t-il une typologie naturelle ? **Méthodes :** khi², Fisher + Holm, AFC [TP1] ; loi d'échelle en log, régressions [hors cours] ; k-means, GMM, DBSCAN, CAH Ward, silhouette [TP2].
+**La question :** le Feu est-il rouge ? Les Pokémon suivent-ils les lois des animaux ? Les conclusions de Le Vaillant (2020) tiennent-elles ? Les petits mignons sont-ils plus aimés ? Existe-t-il une typologie naturelle ?
 
-- **Hypothèses posées à l'avance** (couples type ↔ couleur, conclusions de Le Vaillant, indice de « mignon » à poids égaux) : pas de piège « trouver puis tester ».
-- **Type principal seulement pour les tests type × couleur**, sinon un Pokémon à deux types compterait deux fois.
-- **Quatre méthodes de clustering** qui ne font pas les mêmes hypothèses : si elles ne s'accordent pas (ARI), il n'y a pas de structure solide.
-- **Typologie refaite sans les statistiques** (une règle du jeu, pas de la biologie), et **comparée à des nuages sans groupes** (même moyenne, mêmes corrélations) : une silhouette « correcte » peut venir d'un simple nuage allongé coupé en deux.
+1. **Des hypothèses posées avant de regarder** (couples type et couleur, conclusions de Le Vaillant, indice de « mignon » à poids égaux), pour ne pas tomber dans le piège « trouver puis tester » vu au notebook 09.
+2. **Types et couleurs** : type principal seulement (sinon un Pokémon compterait deux fois), khi² [TP1], Fisher et Holm [hors cours], AFC [hors cours]. Le Feu est rouge (59 % contre 6 %), la Plante verte, l'Eau bleue, surtout dans la couleur officielle.
+3. **Loi d'échelle** en log [hors cours] : pente 1,75 au lieu de 3 pour des animaux, sans effet sur la popularité.
+4. **Le Vaillant et le mignon** : avec nos contrôles (stade, starter, légendaire, fabuleux) et type et forme du corps à la place de son classement par animal, les dragons sont plus aimés (+17 à +22 points), les insectes et les poissons moins ; à puissance égale, le « mignon » n'apporte rien.
+5. **La typologie** : quatre méthodes de clustering [TP2] (k-means, CAH Ward, GMM, DBSCAN) qui ne s'accordent pas. Comme les stats sont une règle du jeu et pas de la biologie, on a refait la typologie sans elles, et comparé la silhouette à celle de nuages sans aucun groupe : pas mieux. Il n'y a pas de familles naturelles, juste un continuum de petit à grand.
 
 ---
 
@@ -360,6 +217,24 @@ La répartition détaillée est sur [`docs/pipeline.excalidraw`](docs/pipeline.e
 - **Lucas** : sondages, Google Trends, Wikipedia et événements (collecte), contrôles de qualité, Pokémon of the Year 2020, pays (08), temps (09), biologie (10) ;
 - **les deux** : la jointure et les contrôles du notebook 01, la relecture croisée et la cohérence entre notebooks et pages.
 
-**Utilisation de l'IA :** on a utilisé Claude **uniquement pour la création du site** (le dashboard Dash dans `app/` : mise en page, thème, graphiques interactifs) et l'aide à l'application pour les algos qu'on avait pas vu en cours. L'idée c'atait vraiment de challenger Claude sur différents aspects et de nous challenger nous mêmes. On voulait répondre à certaines questions qu'on se posaient mais on avait besoin de plus de ressources (connaissances) pour y répondre, c'est là on a demandé à Claude ce qu'on pouvait utiliser et pourquoi ? Ensuite nous l'avons mis en pratique. La collecte des données, les analyses, les choix de méthode et les conclusions des notebooks sont notre travail. Claude a aussi servi pour la mise en page du rapport (pour qu'il soit beau).
+### Où et comment on a utilisé l'IA (Claude)
+
+On a utilisé Claude à trois endroits :
+
+1. **Le site.** Tout le code du dashboard Dash (`app/`) : la mise en page, le thème, les graphiques interactifs et le déploiement sur Vercel. Les analyses affichées sur le site sont celles des notebooks : le site ne fait que les montrer.
+2. **Les notions hors cours.** Quand une de nos questions demandait une méthode qu'on n'avait pas vue en TP, on a demandé à Claude quelles méthodes existaient pour y répondre et pourquoi, puis on les a appliquées nous-mêmes dans les notebooks, et vérifiées (tests de robustesse, cas regardés à la main). Ça concerne toutes les notions marquées **[hors cours]** dans ce rapport (et « aidé avec Claude » dans le journal [`docs/analyses.excalidraw`](docs/analyses.excalidraw)) :
+   - **02** : l'intervalle de confiance de Wilson ;
+   - **03** : l'espace Lab et la distance ΔE, les seuils HSV, l'ouverture morphologique ;
+   - **04** : la transcription phonétique avec espeak-ng, le test du signe, Mann-Whitney, la correction de Holm ;
+   - **05** : la régression linéaire et logistique, les résidus, les erreurs robustes HC3, le R² ajusté ;
+   - **06** : Kruskal-Wallis, les régressions emboîtées ;
+   - **07** : Kruskal-Wallis, les tests par permutation, la correction de Holm ;
+   - **09** : Mann-Whitney, le test placebo, les tests par permutation ;
+   - **10** : le test exact de Fisher et la correction de Holm, l'AFC, la loi d'échelle en log, les régressions avec erreurs robustes, la comparaison à des nuages sans groupes.
+
+   Pour les méthodes vues en TP (TP1 à TP4), on ne s'est pas servi de Claude.
+3. **La rédaction de ce README.** Il a été rédigé avec Claude à partir de nos notebooks : il résume ce qu'on y avait déjà écrit (dans les cellules « Ce qu'on a fait et pourquoi »), sans ajouter d'analyse ni de choix.
+
+L'idée, c'était de nous challenger : on voulait répondre à des questions qui demandaient plus que ce qu'on avait vu en cours, et Claude nous a servi à trouver les bons outils, qu'on a ensuite appris à utiliser.
 
 **Le site :** https://projet-pokemon-gules.vercel.app/
