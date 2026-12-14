@@ -8,7 +8,7 @@ Il y a trois niveaux, du plus simple au plus complet.
 
 Rien à installer : **https://projet-pokemon-gules.vercel.app/**
 
-Les onglets : Accueil (calendrier de l'Avent avec 12 conclusions), Classement, Sur / sous-cotés, Design ou nostalgie, Les noms, Biologie, Le réseau, Le monde, Dans le temps, Méthodes.
+Les onglets : Accueil (calendrier de l'Avent avec 16 conclusions), Classement, Sur / sous-cotés, Design ou nostalgie, Les noms, Biologie, Le réseau, Le monde, Dans le temps, Méthodes.
 
 ## 2. Niveau 2 : le dashboard en local (sans retélécharger les données)
 

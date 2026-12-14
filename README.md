@@ -197,7 +197,7 @@ Le détail complet (chaque étape, chaque chiffre, chaque graphique) est dans le
 
 ## 6. Ce qu'on retient
 
-Le détail est sur le site (l'accueil résume 12 conclusions) et dans les parties « Ce qu'on retient » des notebooks. En gros :
+Le détail est sur le site (l'accueil résume 16 conclusions) et dans les parties « Ce qu'on retient » des notebooks. En gros :
 
 - **Ce qui compte** : la **génération** (la 1re est la plus aimée, c'est l'effet le plus fort du projet), la **position dans la lignée** (la forme finale et la première plaisent, l'étape du milieu beaucoup moins, surtout chez les starters), être **starter**, et être **gros et fort** (les puissants plaisent, pas les petits mignons ; on aime les dragons, moins les insectes et les poissons, comme le trouvait Le Vaillant).
 - **Ce qui ne compte presque pas** : le **design** n'explique qu'une toute petite part de l'écart entre générations (plutôt la nostalgie), la **couleur**, le **son du nom**, la **place dans le réseau** de ressemblance.
