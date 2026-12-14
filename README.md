@@ -230,7 +230,7 @@ La répartition détaillée est sur [`docs/pipeline.excalidraw`](docs/pipeline.e
 
 ### Où et comment on a utilisé l'IA (Claude)
 
-On a utilisé Claude à trois endroits :
+On a utilisé Claude à quatre endroits :
 
 1. **Le site.** Tout le code du dashboard Dash (`app/`) : la mise en page, le thème, les graphiques interactifs et le déploiement sur Vercel. Les analyses affichées sur le site sont celles des notebooks : le site ne fait que les montrer.
 2. **Les notions hors cours.** Quand une de nos questions demandait une méthode qu'on n'avait pas vue en TP, on a demandé à Claude quelles méthodes existaient pour y répondre et pourquoi, puis on les a appliquées nous-mêmes dans les notebooks, et vérifiées (tests de robustesse, cas regardés à la main). Ça concerne toutes les notions marquées **[hors cours]** dans ce rapport (et « aidé avec Claude » dans le journal [`docs/analyses.excalidraw`](docs/analyses.excalidraw)) :
@@ -245,7 +245,8 @@ On a utilisé Claude à trois endroits :
    - **11** : le tirage multinomial (sondage rejoué), la courbe de Lorenz et l'indice de Gini.
 
    Pour les méthodes vues en TP (TP1 à TP4), on ne s'est pas servi de Claude.
-3. **La rédaction de ce README.** Il a été rédigé avec Claude à partir de nos notebooks : il résume ce qu'on y avait déjà écrit (dans les cellules « Ce qu'on a fait et pourquoi »), sans ajouter d'analyse ni de choix.
+3. **La relecture de ce README.** Il a été repris avec Claude à partir de nos notebooks : il a vérifié l'intégrité de nos résultats et méthodes par rapport à ce qu'on y avait déjà écrit (dans les cellules « Ce qu'on a fait et pourquoi »).
+4. **La vérification finale.** Avant le rendu, on a fait avec Claude une passe complète pour vérifier l'intégrité de nos résultats : relancer les 11 notebooks dans l'ordre et vérifier que les données du site se reproduisent (à l'arrondi près), puis comparer chaque chiffre et chaque affirmation des textes aux sorties des notebooks. Elle a corrigé une quarantaine d'imprécisions (chiffres mal recopiés, listes incomplètes, formulations trop fortes), sans changer aucune conclusion.
 
 L'idée, c'était de nous challenger : on voulait répondre à des questions qui demandaient plus que ce qu'on avait vu en cours, et Claude nous a servi à trouver les bons outils, qu'on a ensuite appris à utiliser.
 

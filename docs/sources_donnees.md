@@ -125,6 +125,7 @@ Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 
 ## 6. Johto Times / Dragonfly Cave 2025 (résultats préliminaires)
 
 - **Source** : sondage « Favourite Pokémon Poll 2025 » du forum The Cave of Dragonflies (forum anglophone), étape par génération. Votes détaillés extraits de la vidéo de présentation des résultats.
+  - Le sondage s'est fait en deux temps. **Le tour préliminaire**, de mai à juillet 2025 : neuf sondages, un par génération (de Kanto à Paldea), **582 516 votes** au total. **La grande finale**, du 14 août au 30 septembre 2025 : 8 276 participants, trois votes chacun (24 828 votes). **On utilise le tour préliminaire**, le seul qui classe les 1 025 Pokémon ; la somme des votes de notre fichier fait exactement 582 516, ce qui confirme le relevé.
   - Fil du forum : https://forums.dragonflycave.com/threads/johto-times-favourite-pokemon-poll-2025.19145/
   - Vidéo des résultats : https://www.youtube.com/watch?v=QlXgDUBE3d4
 - **Comment** : les votes ont été relevés dans la vidéo, surtout par **OCR** (reconnaissance de texte sur les images). On a vérifié que chaque nombre de votes est cohérent avec le pourcentage affiché. Quand l'OCR échouait, la valeur a été lue à l'œil. La colonne `methode` indique la méthode utilisée pour chaque Pokémon :
