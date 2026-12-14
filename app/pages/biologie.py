@@ -515,12 +515,61 @@ def bloc_typologie():
     )
 
 
+# ---------- La couleur préférée ----------
+def bloc_couleur_preferee():
+    moy = _m("couleur_preferee_moyennes").set_index("couleur_fr")
+    tests = _m("couleur_preferee")
+    ordre = moy[list(SOURCES)].mean(axis=1).sort_values().index
+
+    def figure(prefixe, titre, ref):
+        fig = go.Figure()
+        for src, nom in SOURCES.items():
+            col = prefixe + src
+            fig.add_trace(go.Scatter(x=moy.loc[ordre, col] * 100, y=ordre, mode="markers", name=nom,
+                                     marker=dict(size=11, color=COUL_SOURCE[src], line=dict(color=t.ENCRE, width=.5)),
+                                     hovertemplate="%{y} : %{x:.0f}<extra>" + nom + "</extra>"))
+        fig.add_vline(x=ref, line_dash="dot", line_color=t.GRIS_FONCE)
+        fig.update_xaxes(title=titre)
+        fig.update_layout(showlegend=True)
+        return fig
+
+    brut = tests[(tests.couleur == "officielle") & (tests.mesure == "popularité")]
+    resid = tests[tests.mesure != "popularité"]
+    johto = brut[brut.source == "johto"].iloc[0]
+    return t.question(
+        "Y a-t-il une couleur préférée ?",
+        ["Non. Le jaune et le noir sont un peu devant, le rose, le marron et le gris un peu derrière, mais ",
+         html.Strong("les écarts disparaissent une fois le type pris en compte"),
+         " : la petite avance du jaune et du noir passe par l'Électrik, les Ténèbres et les légendaires sombres, le retard "
+         "du rose par la Fée et les bébés."],
+        html.Div(className="deux-colonnes", style={"gridTemplateColumns": "1fr 1fr"}, children=[
+            t.mini(figure("", "popularité moyenne (percentile dans la génération)", 50), 360,
+                   "Selon la couleur officielle, pour chaque source."),
+            t.mini(figure("resid_", "écart à la popularité prévue (type, stade, starter… retirés)", 0), 360,
+                   "Les mêmes, une fois retirés les effets attendus du notebook 05 (type compris)."),
+        ]),
+        methode=t.etapes([
+            ("Comparer les couleurs dans la génération",
+             f"Kruskal-Wallis sur le percentile dans la génération, pour les trois sources et pour la couleur officielle et "
+             f"celle de l'image (6 tests, correction de Holm). Un seul passe la correction : le Johto Times avec la couleur "
+             f"officielle (p {_p(johto.p_holm)}). Les écarts restent petits, au plus 10 points de percentile.",
+             "exploration"),
+            ("Retirer le type",
+             f"La couleur suit beaucoup le type (le Feu est rouge) : un « rouge aimé » pourrait n'être qu'un « Feu aimé ». "
+             f"Sur les résidus du notebook 05 (génération, stade, starter, légendaire et types retirés), plus aucun écart "
+             f"n'est significatif (le plus petit p corrigé vaut {t.fr(resid.p_holm.min())}). Ça rejoint la page « Design ou "
+             "nostalgie » : la couleur ne compte presque pas.", "hors"),
+        ]),
+    )
+
+
 def layout():
     return html.Div([
         t.entete_page("Biologie",
                       "Les Pokémon sont inspirés d'animaux et de plantes. Leurs couleurs, leur corps et leur force "
                       "disent-ils quelque chose de leur popularité ?", "obalie"),
         bloc_couleurs(),
+        bloc_couleur_preferee(),
         bloc_le_vaillant(),
         bloc_mignon(),
         bloc_echelle(),
