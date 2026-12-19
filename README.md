@@ -7,6 +7,8 @@ Le rendu final est un dashboard Dash, « Le Pokédex de Noël ».
 > **Le plus simple pour voir le projet : le site est en ligne, rien à installer.**
 > 👉 **https://projet-pokemon-gules.vercel.app/**
 >
+> Le code source : **https://github.com/Kez0X/projet_pokemon**
+>
 > Toutes les analyses y sont, une page par question, et la page **Méthodes** récapitule les méthodes du cours utilisées. Ce README sert à comprendre comment on a travaillé, pourquoi on a fait ces choix, et à tout relancer chez soi si besoin.
 
 ---
@@ -232,7 +234,7 @@ La répartition détaillée est sur [`docs/pipeline.excalidraw`](docs/pipeline.e
 
 On a utilisé Claude à quatre endroits :
 
-1. **Le site.** Tout le code du dashboard Dash (`app/`) : la mise en page, le thème, les graphiques interactifs et le déploiement sur Vercel. Les analyses affichées sur le site sont celles des notebooks : le site ne fait que les montrer.
+1. **Le site.** Tout le code du dashboard Dash (`app/`) : la mise en page, le thème, les graphiques interactifs et le déploiement sur Vercel. Les analyses affichées sur le site sont celles des notebooks : le site ne fait que les montrer. Pourquoi : le dashboard n'était pas le cœur de l'analyse, et on a préféré passer notre temps sur les notebooks. Pour le vérifier, on a contrôlé que chaque page affiche bien les exports des notebooks (`app/data/`), avec les mêmes chiffres.
 2. **Les notions hors cours.** Quand une de nos questions demandait une méthode qu'on n'avait pas vue en TP, on a demandé à Claude quelles méthodes existaient pour y répondre et pourquoi, puis on les a appliquées nous-mêmes dans les notebooks, et vérifiées (tests de robustesse, cas regardés à la main). Ça concerne toutes les notions marquées **[hors cours]** dans ce rapport (et « aidé avec Claude » dans le journal [`docs/analyses.excalidraw`](docs/analyses.excalidraw)) :
    - **02** : l'intervalle de confiance de Wilson ;
    - **03** : l'espace Lab et la distance ΔE, les seuils HSV, l'ouverture morphologique ;
@@ -251,3 +253,5 @@ On a utilisé Claude à quatre endroits :
 L'idée, c'était de nous challenger : on voulait répondre à des questions qui demandaient plus que ce qu'on avait vu en cours, et Claude nous a servi à trouver les bons outils, qu'on a ensuite appris à utiliser.
 
 **Le site :** https://projet-pokemon-gules.vercel.app/
+
+**Le code source :** https://github.com/Kez0X/projet_pokemon
