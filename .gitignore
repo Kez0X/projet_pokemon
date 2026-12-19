@@ -8,6 +8,8 @@ data/raw/*
 !data/raw/dictionnaire/
 !data/raw/annonces/
 !data/raw/wikipedia/
+!data/raw/google_trends/
+!data/raw/google_trends_bas/
 data/raw/wikipedia/vues/
 data/processed/
 data.zip

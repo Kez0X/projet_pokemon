@@ -1,6 +1,6 @@
 # Sources des données et méthode de récupération
 
-Ce document liste les sources du projet et explique comment on a récupéré chaque jeu de données. Les données brutes ne sont pas versionnées (`data/raw/` est dans le `.gitignore`) : pour les obtenir, il suffit de relancer les scripts de `scripts/`.
+Ce document liste les sources du projet et explique comment on a récupéré chaque jeu de données. Une partie des données brutes est versionnée (celles qu'on ne peut pas retélécharger à l'identique, voir plus bas) ; les autres sont dans le `.gitignore` et s'obtiennent en relançant les scripts de `scripts/`.
 
 ```bash
 sudo apt install espeak-ng                             # transcription phonétique des noms (notebook 04)
@@ -10,7 +10,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/build_starters.py             # écrit data/raw/starters/starters.csv
 .venv/bin/python scripts/download_reddit_2019.py
 .venv/bin/python scripts/download_thetoyzone.py
-.venv/bin/python scripts/download_google_trends.py     # très long (> 1 h), reprend où il s'est arrêté
+.venv/bin/python scripts/download_google_trends.py     # très long (> 1 h), reprend où il s'est arrêté (versionné)
 .venv/bin/python scripts/download_community_days.py
 .venv/bin/python scripts/download_sorties.py
 .venv/bin/python scripts/download_naturalearth.py
@@ -19,7 +19,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/build_annonces.py               # événements relevés à la main (versionnés)
 ```
 
-Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 pour les vues Wikipedia). Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger à l'identique (Johto Times, Pokémon of the Year 2020, starters, annonces, vues Wikipedia) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
+Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 pour les vues Wikipedia). Toutes les données sont dans `data/raw/<source>/`. Celles qu'on ne peut pas retélécharger à l'identique (Johto Times, Pokémon of the Year 2020, starters, annonces, vues Wikipedia, les deux collectes Google Trends) sont versionnées ; les autres sont ignorées par Git et se retéléchargent avec les scripts.
 
 ---
 
@@ -99,7 +99,9 @@ Les données ont été récupérées les **16 et 17/11/2026** (et le 05/12/2026 
   - les termes sont les **noms anglais**. Les noms ambigus (Ditto, Onix, Golem…) récupèrent d'autres recherches, et les pays qui cherchent dans une autre écriture (Japon, Corée, Chine…) sont sous-représentés. Les « sujets » Google (identifiants d'entité) régleraient ce problème, mais Google ne les reconnaît pas de façon fiable pour chaque Pokémon ;
   - les valeurs sont entières : un Pokémon peu cherché tombe souvent à 0 dans les petits pays ;
   - les données sont échantillonnées par Google : deux collectes peuvent donner des valeurs un peu différentes.
-- **Sortie** : `data/raw/google_trends/`
+- **Deuxième collecte, pour le bas du classement** (`scripts/download_google_trends_bas.py`) : Gengar prenait ~89 % de chaque lot en médiane, donc les Pokémon peu cherchés tombaient à 0. Le notebook 02 écrit la liste des 645 Pokémon à recollecter (`data/processed/trends_a_recollecter.csv`) ; le script les interroge en 162 lots avec une ancre faible (**Chuchmur**), plus deux lots de liaison (Gengar + Goupix, Goupix + Chuchmur) et un lot de contrôle (Gengar + Chuchmur), sur la même période. Le détail et les vérifications sont dans le notebook 02.
+- **Sortie** : `data/raw/google_trends/` et `data/raw/google_trends_bas/` (même format : `lots/` et `interet_par_pays.csv`).
+- **Versionné** : les deux collectes sont dans Git (26 Mo). Elles prennent plusieurs heures, `pytrends` est archivée, et Google Trends échantillonne : une nouvelle collecte ne redonnerait pas exactement nos valeurs, alors que presque tous les notebooks en dépendent.
 
 ## 5. Pokémon of the Year 2020 (vote officiel)
 

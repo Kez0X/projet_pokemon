@@ -55,6 +55,7 @@ Les données qu'on **ne peut pas retélécharger à l'identique** sont versionn�
 | `data/raw/annonces/` | événements relevés à la main dans Wikipedia |
 | `data/raw/dictionnaire/` | dictionnaire anglais, pour avoir le même résultat sur toutes les machines |
 | `data/raw/wikipedia/` | 1 h de collecte, et Wikimedia corrige parfois ses comptages (8 Mo) |
+| `data/raw/google_trends/` et `data/raw/google_trends_bas/` | plusieurs heures de collecte, Google Trends échantillonne (une nouvelle collecte donne d'autres valeurs) et `pytrends` est archivée (26 Mo) |
 
 Tout le reste se retélécharge avec les scripts de `scripts/`, **depuis la racine du projet**, dans cet ordre :
 
@@ -64,7 +65,7 @@ Tout le reste se retélécharge avec les scripts de `scripts/`, **depuis la raci
 .venv/bin/python scripts/build_starters.py            # (déjà versionné, optionnel)
 .venv/bin/python scripts/download_reddit_2019.py
 .venv/bin/python scripts/download_thetoyzone.py
-.venv/bin/python scripts/download_google_trends.py    # TRÈS LONG (> 1 h), reprend où il s'est arrêté
+.venv/bin/python scripts/download_google_trends.py    # (déjà versionné, optionnel : > 1 h)
 .venv/bin/python scripts/download_community_days.py
 .venv/bin/python scripts/download_sorties.py
 .venv/bin/python scripts/download_naturalearth.py
@@ -73,11 +74,11 @@ Tout le reste se retélécharge avec les scripts de `scripts/`, **depuis la raci
 .venv/bin/python scripts/build_annonces.py            # (déjà versionné, optionnel)
 ```
 
-Il manque volontairement `download_google_trends_bas.py` : il a besoin d'un fichier produit par le notebook 02, voir l'étape 2.
+La deuxième collecte (`download_google_trends_bas.py`, déjà versionnée elle aussi) n'est pas dans la liste : elle a besoin d'un fichier produit par le notebook 02, voir l'étape 2.
 
 Le détail de chaque source (URL, méthode, contenu, limites) est dans [`docs/sources_donnees.md`](docs/sources_donnees.md). Nos données ont été récupérées les 16 et 17/11/2026 (le 05/12 pour Wikipedia).
 
-**Attention à Google Trends.** On l'interroge avec `pytrends`, une bibliothèque non officielle archivée en 2024. Elle marchait encore en novembre 2026, mais Google limite fortement les requêtes (le script fait 12 s de pause entre deux lots et attend plus longtemps en cas de refus). En plus, Google Trends travaille sur un échantillon : une nouvelle collecte peut donner des valeurs un peu différentes des nôtres. Si la collecte bloque, le dashboard en local (niveau 2) et les notebooks enregistrés avec leurs sorties montrent nos résultats.
+**Attention à Google Trends.** On l'interroge avec `pytrends`, une bibliothèque non officielle archivée en 2024. Elle marchait encore en novembre 2026, mais Google limite fortement les requêtes (le script fait 12 s de pause entre deux lots et attend plus longtemps en cas de refus). En plus, Google Trends travaille sur un échantillon : une nouvelle collecte peut donner des valeurs un peu différentes des nôtres. C'est pour ça que nos deux collectes sont versionnées : **il n'y a pas besoin de les relancer** pour retrouver nos résultats.
 
 ### Étape 2 : les notebooks, dans l'ordre
 
@@ -89,9 +90,9 @@ EXEC=".venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePre
 $EXEC notebooks/01_table_maitre.ipynb
 ```
 
-**Le notebook 02 se lance en deux fois**, parce que la deuxième collecte Google Trends dépend de lui :
+Avec les collectes Google Trends versionnées, le notebook 02 se lance normalement. **Seulement si on refait les collectes Google Trends**, il se lance en deux fois, parce que la deuxième collecte dépend de lui :
 
-1. lancer `02_popularite_sources.ipynb` : il écrit `data/processed/trends_a_recollecter.csv` (la liste des Pokémon du bas du classement à recollecter), puis s'arrête en erreur à la partie 4 parce que `data/raw/google_trends_bas/` n'existe pas encore. C'est normal ;
+1. supprimer `data/raw/google_trends_bas/`, puis lancer `02_popularite_sources.ipynb` : il écrit `data/processed/trends_a_recollecter.csv` (la liste des Pokémon du bas du classement à recollecter), puis s'arrête en erreur à la partie 4 parce que `data/raw/google_trends_bas/` n'existe pas encore. C'est normal ;
 2. lancer la deuxième collecte (environ 165 lots, donc au moins 30 min, plus si Google refuse des requêtes) :
    ```bash
    .venv/bin/python scripts/download_google_trends_bas.py
@@ -101,7 +102,7 @@ $EXEC notebooks/01_table_maitre.ipynb
 Puis le reste, dans l'ordre :
 
 ```bash
-$EXEC notebooks/02_popularite_sources.ipynb
+$EXEC notebooks/02_popularite_sources.ipynb    # Google Trends est versionné : se lance d'une traite
 $EXEC notebooks/03_couleurs_sprites.ipynb    # k-means sur les 1 025 images : quelques minutes
 $EXEC notebooks/04_noms.ipynb                # a besoin d'espeak-ng
 $EXEC notebooks/05_sur_sous_cotes.ipynb
