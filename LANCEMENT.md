@@ -57,6 +57,8 @@ Les données qu'on **ne peut pas retélécharger à l'identique** sont versionn�
 | `data/raw/wikipedia/` | 1 h de collecte, et Wikimedia corrige parfois ses comptages (8 Mo) |
 | `data/raw/google_trends/` et `data/raw/google_trends_bas/` | plusieurs heures de collecte, Google Trends échantillonne (une nouvelle collecte donne d'autres valeurs) et `pytrends` est archivée (26 Mo) |
 
+**Archive envoyée par mail** : pour tenir dans la limite de taille, elle ne contient pas les deux dossiers Google Trends. Ils sont dans le dépôt GitHub (https://github.com/Kez0X/projet_pokemon) : le plus simple est de cloner le dépôt, ou de copier `data/raw/google_trends/` et `data/raw/google_trends_bas/` depuis le dépôt dans l'archive décompressée. Ils ne servent qu'à relancer les notebooks (niveau 3), pas au site ni au dashboard en local.
+
 Tout le reste se retélécharge avec les scripts de `scripts/`, **depuis la racine du projet**, dans cet ordre :
 
 ```bash
