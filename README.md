@@ -5,7 +5,7 @@ Projet en binôme (Luka Baudrant, Lucas Provost) du cours de DAD (M2). On a voul
 Le rendu final est un dashboard Dash, « Le Pokédex de Noël ».
 
 > **Le plus simple pour voir le projet : le site est en ligne, rien à installer.**
-> 👉 **https://projet-pokemon-gules.vercel.app/**
+> Le site : **https://projet-pokemon-gules.vercel.app/**
 >
 > Le code source : **https://github.com/Kez0X/projet_pokemon**
 >
@@ -31,6 +31,8 @@ Le rendu final est un dashboard Dash, « Le Pokédex de Noël ».
 ```
 projet_pokemon/
 ├── README.md                     ← ce fichier (le rapport)
+├── rapport.pdf                   ← le même rapport, mis en page en PDF
+├── rapport/                      ← de quoi régénérer le PDF (python3 rapport/build.py)
 ├── LANCEMENT.md                  ← le tutoriel pour lancer le projet
 ├── requirements.txt              ← paquets Python pour les scripts et les notebooks
 ├── docs/
@@ -61,7 +63,7 @@ On a fait trois schémas pour organiser le travail, et on les a tenus à jour ju
 
 | Fichier | Ce qu'il montre | Quand le regarder |
 |---|---|---|
-| [`docs/pipeline.excalidraw`](docs/pipeline.excalidraw) | La pipeline complète : **sources → collecte et préparation → analyses → dashboard → réponse**. Pour chaque source, ce qu'on avait vérifié au départ (✅ complet, ⚠️ partiel, ❓ à vérifier). Pour chaque analyse, la méthode du cours entre crochets ([TP1] à [TP4], ou « hors cours ») et qui s'en occupe (👤 Luka, 👤 Lucas, 👥 les deux). En bas, la couverture des TP. | Pour avoir la vue d'ensemble et la répartition des tâches. C'est le schéma qu'on a fait en premier, avant de coder. |
+| [`docs/pipeline.excalidraw`](docs/pipeline.excalidraw) | La pipeline complète : **sources → collecte et préparation → analyses → dashboard → réponse**. Pour chaque source, ce qu'on avait vérifié au départ (complet, partiel ou à vérifier). Pour chaque analyse, la méthode du cours entre crochets ([TP1] à [TP4], ou « hors cours ») et qui s'en occupe (Luka, Lucas ou les deux). En bas, la couverture des TP. | Pour avoir la vue d'ensemble et la répartition des tâches. C'est le schéma qu'on a fait en premier, avant de coder. |
 | [`docs/questions_par_onglet.excalidraw`](docs/questions_par_onglet.excalidraw) | Une colonne par onglet du dashboard, une carte par question : la question, la réponse courte, les méthodes utilisées et les données. | Pour faire le lien entre une page du site et le notebook qui contient le calcul. |
 | [`docs/analyses.excalidraw`](docs/analyses.excalidraw) | Notre journal de bord : une carte par notebook avec **ce qu'on a fait, ce qu'on a remarqué, ce qu'on a choisi et pourquoi**, et les points d'attention. Les flèches montrent quel notebook se sert des résultats de quel autre. | Pour suivre le raisonnement dans l'ordre où on l'a eu (il est daté, du 18/11 au 14/12). |
 
@@ -224,7 +226,7 @@ Le détail des limites de chaque source est dans [`docs/sources_donnees.md`](doc
 
 ## 8. Répartition du travail et utilisation de l'IA
 
-La répartition détaillée est sur [`docs/pipeline.excalidraw`](docs/pipeline.excalidraw) (👤 Luka, 👤 Lucas, 👥 les deux). En gros :
+La répartition détaillée est sur [`docs/pipeline.excalidraw`](docs/pipeline.excalidraw) (Luka, Lucas ou les deux). En gros :
 
 - **Luka** : attributs PokéAPI et table maître, couleurs des images (03), noms (04), sur / sous-cotés (05), design ou nostalgie (06), réseau (07), squelette du dashboard et pages correspondantes ;
 - **Lucas** : sondages, Google Trends, Wikipedia et événements (collecte), contrôles de qualité, Pokémon of the Year 2020, pays (08), temps (09), biologie (10), classement (11) ;
